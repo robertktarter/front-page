@@ -1,0 +1,1011 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<meta name="front-page-version" content="0.9.0">
+<link rel="stylesheet" href="fp.css">
+
+<div class="rh">
+  <header class="rh-head" id="top">
+    <div class="rh-topline" id="topline"><span data-draw="tl-date">—</span><span data-draw="tl-time">—</span><span class="rh-tl-place" data-draw="tl-place" data-source="outreach"></span><span data-draw="tl-weather" data-source="outreach">—</span><span class="rh-tl-btns"><button class="rh-padopen rh-modebtn" type="button" id="mode-btn" aria-pressed="false" aria-label="Switch between light and dark"><span id="mode-to-dark">Dark</span><span id="mode-to-light" hidden>Light</span></button><button class="rh-padopen" type="button" data-refresh-now>Refresh</button><button class="rh-padopen" type="button" data-pad-open>Notepad</button><button class="rh-padopen" type="button" data-guide-open>Guide</button><button class="rh-padopen" type="button" data-fb-open>Feedback</button></span></div>
+    <div class="rh-alert" data-draw="alert" data-source="outreach" role="status" hidden></div>
+    <div class="rh-rpop" id="refresh-pop" role="status" hidden><p class="rh-rp-t"></p><p class="rh-rp-ask" hidden><span class="rh-rp-q">“Refresh my Front Page”</span><button class="rh-padopen" type="button" data-rp-copy>Copy</button><a class="rh-link" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></p><button class="rh-rp-x" type="button" data-rp-close aria-label="Close">×</button></div><div class="rh-rpop" id="fb-pop" role="dialog" aria-label="Feedback" hidden><p class="rh-rp-t"><strong>Feedback</strong><br>Something broken, confusing or missing? Tell me. I read every message.</p><p class="rh-rp-ask"><span class="rh-rp-q" data-fb-addr>frontpage.feedback@gmail.com</span><button class="rh-padopen" type="button" data-fb-copy>Copy</button></p><p class="rh-rp-t">Or ask Claude in any chat: “Send feedback about Front Page.” It writes the email for you to send. <a class="rh-link" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></p><button class="rh-rp-x" type="button" data-fb-close aria-label="Close">×</button></div>
+    <div class="rh-front">
+    <div class="rh-front-l">
+    <div class="rh-tabs rh-ltabs" role="tablist" aria-label="Top left panel"><button class="rh-tab rh-tab-on" type="button" role="tab" aria-selected="true" data-ltab="today">Today</button><button class="rh-tab" type="button" role="tab" aria-selected="false" data-ltab="stand">Where things stand</button><a class="rh-rank-link" href="#summary" data-open-summary data-rank-open data-rank-link hidden>Topics</a></div>
+    <p class="rh-lede dash-skeleton" data-draw="lede" data-source="outreach" data-field="headline">—</p>
+    <p class="rh-detail dash-skeleton" data-draw="detail" data-source="outreach" data-field="detail" data-row="0">—</p>
+    <p class="rh-note rh-written">Last written <span data-draw="written" data-source="outreach" data-field="writtenAt" data-row="0">—</span></p>
+    <a class="rh-more" id="more-btn" href="#summary" data-open-summary><span id="more-open">Read more</span></a>
+    </div>
+    <aside class="rh-front-r" id="recent">
+      <div class="rh-tabs" role="tablist" aria-label="Top right panel">
+        <button class="rh-tab rh-tab-on" type="button" role="tab" aria-selected="true" data-tab="recent">Recent developments</button>
+        <button class="rh-tab" type="button" role="tab" aria-selected="false" data-tab="cal">Calendar</button>
+      </div>
+      <ul class="rh-recent rh-recent-go" data-pane="recent" data-draw="recent" data-source="feed" data-open-timeline title="Open the full timeline"></ul>
+      <ul class="rh-recent rh-recent-go" data-pane="cal" data-draw="cal-top" data-source="events" data-open-calendar title="Open the full calendar" hidden></ul>
+    </aside>
+    </div>
+  </header>
+
+  <main class="rh-page" id="pageview" hidden>
+    <div class="rh-pagebar">
+      <a class="rh-back" href="#front" data-go-front>&larr; Front page</a>
+      <button class="rh-padopen" type="button" id="ed-open" data-ed-open hidden>Customize</button>
+    </div>
+    <section class="rh-dz" id="dz" hidden>
+      <div class="rh-ed-head">
+        <h2 class="rh-ed-title">Design this page</h2>
+        <span class="rh-ed-acts">
+          <button class="rh-pad-btn" type="button" data-dz-save>Save</button>
+          <button class="rh-padopen" type="button" data-dz-cancel>Cancel</button>
+          <button class="rh-padopen" type="button" data-dz-reset>Reset layout</button>
+          <button class="rh-padopen" type="button" data-dz-words>Edit text</button>
+        </span>
+      </div>
+      <p class="rh-ed-help">This page is a sandbox. Click any words to type over them. Drag a box by its top bar and drop it anywhere; pull any side or corner to resize it. Boxes can overlap; the one you moved last sits on top. New text boxes and lines appear at the top left, ready to drag. Nothing changes until you save.</p>
+      <div class="rh-ed-add">
+        <span class="rh-ed-addl">Add</span>
+        <button class="rh-ed-addb" type="button" data-dz-add="text">Text box</button>
+        <button class="rh-ed-addb" type="button" data-dz-add="rule">Line across</button>
+        <button class="rh-ed-addb" type="button" data-dz-add="vline">Line down</button>
+      </div>
+      <p class="rh-fail" id="dz-bad" hidden>That wasn’t saved. Your layout is still here.</p>
+    </section>
+    <article class="rh-pagebody" id="pagebody" data-draw="page" data-source="projects"></article>
+    <section class="rh-ed" id="ed" hidden>
+      <div class="rh-ed-head">
+        <h2 class="rh-ed-title">Customize this page</h2>
+        <span class="rh-ed-acts">
+          <button class="rh-pad-btn" type="button" data-ed-save>Save</button>
+          <button class="rh-padopen" type="button" data-ed-cancel>Cancel</button>
+          <button class="rh-padopen" type="button" data-ed-auto>Start from the card</button>
+        </span>
+      </div>
+      <p class="rh-ed-help">Each row is one piece of the page, top to bottom. Change the words, move rows with the arrows, remove one with the cross, or add a new piece at the bottom. Nothing changes until you save.</p>
+      <p class="rh-fail" id="ed-bad" hidden>That wasn’t saved. Your changes are still here.</p>
+      <div class="rh-ed-rows" data-draw="editor" data-source="projects"></div>
+      <div class="rh-ed-add">
+        <span class="rh-ed-addl">Add</span>
+        <button class="rh-ed-addb" type="button" data-ed-add="h">Section</button>
+        <button class="rh-ed-addb" type="button" data-ed-add="item">Entry</button>
+        <button class="rh-ed-addb" type="button" data-ed-add="num">Number</button>
+        <button class="rh-ed-addb" type="button" data-ed-add="time">Dated line</button>
+        <button class="rh-ed-addb" type="button" data-ed-add="li">List row</button>
+        <button class="rh-ed-addb" type="button" data-ed-add="p">Paragraph</button>
+        <button class="rh-ed-addb" type="button" data-ed-add="card">Another card</button>
+        <button class="rh-ed-addb" type="button" data-ed-add="title">Headline</button>
+        <button class="rh-ed-addb" type="button" data-ed-add="lead">Lead</button>
+      </div>
+    </section>
+    <form class="rh-cal-add" id="cal-form" hidden>
+      <h2 class="rh-pg-h">Add to the calendar</h2>
+      <div class="rh-cal-row">
+        <label class="rh-cal-lab">Date<input class="rh-cal-in" id="cal-date" type="date" required></label>
+        <label class="rh-cal-lab rh-cal-grow">What<input class="rh-cal-in" id="cal-title" type="text" maxlength="200" placeholder="Dentist, flight, deadline…" required></label>
+        <label class="rh-cal-lab">For<input class="rh-cal-in" id="cal-proj" type="text" maxlength="60" placeholder="Project or area"></label>
+        <button class="rh-pad-btn" type="submit">Add</button>
+      </div>
+      <p class="rh-note" id="cal-ok" hidden>Added. It shows up at the next refresh of the page.</p>
+      <p class="rh-fail" id="cal-bad" hidden>That wasn’t saved.</p>
+    </form>
+  </main>
+
+  <section class="rh-sec" id="projects">
+    <div class="rh-sec-h">
+      <h2 class="rh-h2">Projects</h2>
+      <span class="rh-note">Colour shows status. A date in amber means that chat hasn't updated its section in over a day.</span>
+    </div>
+    <div class="rh-grid dash-skeleton" data-draw="projects" data-source="projects" data-slots="3">—</div>
+    <div class="rh-menu" id="swap-menu" data-draw="swapmenu" data-source="projects" role="menu" aria-label="Choose a card for this slot" hidden></div>
+    <p class="rh-note rh-swapfail" id="swap-fail" role="status" hidden>Couldn’t save that swap. It shows here until you reload.</p>
+    <div class="rh-menu" id="line-menu" role="menu" aria-label="Mark this line" hidden><p class="rh-menu-h">This line</p><button class="rh-menu-i" type="button" role="menuitem" data-line-act="done">Done</button><button class="rh-menu-i" type="button" role="menuitem" data-line-act="skip">Not important</button></div>
+    <div class="rh-toast" id="line-toast" role="status" hidden><span class="rh-toast-t"></span><button class="rh-padopen" type="button" data-line-undo>Undo</button></div>
+    <div class="rh-guide" id="fp-guide" role="dialog" aria-modal="true" aria-labelledby="fp-guide-h" hidden><div class="rh-guide-card">
+      <h2 class="rh-guide-h" id="fp-guide-h">Welcome to your Front Page</h2>
+      <p class="rh-guide-lead">Everything you’re juggling, on one page. Claude rewrites it every day from your email, calendar and notes.</p>
+      <ul class="rh-guide-list">
+        <li><strong>Today</strong> is your day. <strong>Where things stand</strong> is everything else.</li>
+        <li><strong>Make it yours.</strong> Open Topics and rank what matters. The page leads with it.</li>
+        <li><strong>Clear the clutter.</strong> Click any line: Done, or Not important. It disappears, and the page learns.</li>
+        <li><strong>Rearrange.</strong> Swap cards with the arrow. On a card page, Customize lets you move anything and type anywhere.</li>
+        <li><strong>Jot it down.</strong> Write in the Notepad. Claude files it.</li>
+        <li><strong>Need it now?</strong> Hit Refresh.</li>
+        <li><strong>Just ask.</strong> Tell Claude what to change, in any chat: “Add a card for my move.”</li>
+      </ul>
+      <p class="rh-guide-priv"><strong>Private by design.</strong> Front Page reads your email and calendar but never sends, deletes or changes a thing. Your page lives in your Claude account, and only you can see it.</p>
+      <button class="rh-pad-btn" type="button" data-guide-close>Got it</button>
+    </div></div>
+  </section>
+
+  <div class="rh-two">
+    <section class="rh-sec" id="calendar">
+      <div class="rh-sec-h"><h2 class="rh-h2">Coming up</h2></div>
+      <div class="rh-panel"><ul class="rh-cal dash-skeleton" data-draw="calendar" data-source="events"></ul></div>
+    </section>
+    <section class="rh-sec" id="feed">
+      <div class="rh-sec-h"><h2 class="rh-h2">Latest</h2><span class="rh-note">Newest first</span></div>
+      <div class="rh-panel"><ul class="rh-feed dash-skeleton" data-draw="feed" data-source="feed"></ul></div>
+    </section>
+  </div>
+
+  <section class="rh-sec" id="library">
+    <div class="rh-sec-h">
+      <h2 class="rh-h2">Library</h2>
+      <span class="rh-note dash-skeleton" data-draw="lib-count">—</span>
+    </div>
+    <div class="rh-tools">
+      <input class="rh-search" id="lib-search" type="search" placeholder="Search docs, demos and trackers" aria-label="Search the library">
+      <select class="dash-select" id="lib-project" data-draw="lib-project" aria-label="Project" data-source="library"></select>
+      <select class="dash-select" id="lib-kind" data-draw="lib-kind" aria-label="Kind" data-source="library"></select>
+    </div>
+    <div class="rh-tablewrap">
+      <table class="rh-table" data-source="library" data-row-key="id">
+        <thead><tr>
+          <th data-field="title">Title</th>
+          <th data-field="project">Project</th>
+          <th data-field="kind">Kind</th>
+          <th data-field="updated" class="rh-col-hide">Updated</th>
+          <th data-field="access" class="rh-col-hide">Who can open it</th>
+        </tr></thead>
+        <tbody data-draw="library"></tbody>
+      </table>
+    </div>
+  </section>
+  <dialog class="rh-dialog" id="pad-dialog" aria-label="Notepad">
+    <div class="rh-padbar" id="pad-handle">
+      <span class="rh-padname" id="pad-title">Notepad</span>
+      <span class="rh-padtools">
+        <button class="rh-padt" type="button" data-pad-cmd="bold" aria-label="Bold"><b>B</b></button>
+        <button class="rh-padt" type="button" data-pad-cmd="italic" aria-label="Italic"><i>I</i></button>
+        <button class="rh-padt" type="button" data-pad-cmd="insertUnorderedList" aria-label="Bulleted list">&bull;</button>
+        <button class="rh-padt" type="button" data-pad-cmd="insertOrderedList" aria-label="Numbered list">1.</button>
+      </span>
+      <button class="rh-padclose" type="button" id="pad-close" aria-label="Close notepad">&times;</button>
+    </div>
+    <form class="rh-pad" id="pad-form">
+      <div class="rh-pad-box" id="pad-box" contenteditable="true" role="textbox" aria-multiline="true" aria-label="New note" data-ph="A thought, a to-do, a number…"></div>
+      <div class="rh-pad-row">
+        <button class="rh-pad-btn" type="submit">Save</button>
+        <span class="rh-note" id="pad-ok" hidden>Saved.</span>
+        <span class="rh-fail" id="pad-bad" hidden>That wasn’t saved.</span>
+      </div>
+    </form>
+    <ul class="rh-notes" data-draw="notes" data-source="notes"></ul>
+  </dialog>
+</div>
+
+<script>
+window.RH = (function () {
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function parseDay(s) { if (!s) return null; const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s); return m ? new Date(+m[1], +m[2]-1, +m[3]) : null; }
+  function today() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function daysUntil(s) { const d = parseDay(s); return d ? Math.round((d - today()) / 864e5) : null; }
+  function inWords(n) { if (n == null) return ''; if (n === 0) return 'today'; if (n === 1) return 'tomorrow'; if (n === -1) return 'yesterday'; return n > 0 ? 'in ' + n + ' days' : Math.abs(n) + ' days ago'; }
+  function fmtDay(s) { const d = parseDay(s); return d ? MON[d.getMonth()] + ' ' + d.getDate() : ''; }
+  function safeUrl(u) { return typeof u === 'string' && /^https?:\/\//.test(u) ? u : null; }
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function rows(id) { const r = dash.data(id); return r; }
+  function unskel(node, r) { if (r.status !== 'loading') node.classList.remove('dash-skeleton'); }
+  // Topics for Where things stand. Saved in outreach/now.priorities as [{name, rank, hidden, removed, context}].
+  // Topics found in the summary join the list too: every section except Coming up and How it works, and each item under Projects or What you're tracking.
+  const state = { rankOpen: false, pri: null, open: '', draft: { name: '', ctx: '' }, ctxDraft: {}, focus: '' };
+  const tkey = (x) => String(x || '').trim().toLowerCase();
+  const isGroup = (h) => /^(projects|what you[’']re tracking)$/i.test(String(h || '').trim());
+  const isSkip = (h) => /^(coming up|how it works)$/i.test(String(h || '').trim());
+  const isComing = (h) => /^coming up$/i.test(String(h || '').trim());
+  function storyTopics(story) {
+    const out = []; let sec = '';
+    for (const raw of String(story || '').split('\n')) {
+      const s = raw.trim();
+      if (s.indexOf('## ') === 0) { sec = s.slice(3).trim(); if (!isGroup(sec) && !isSkip(sec)) out.push({ name: sec, kind: 'section' }); }
+      else if (s.indexOf('* ') === 0 && isGroup(sec)) { const n = s.slice(2).split('|')[0].trim(); if (n) out.push({ name: n, kind: 'item' }); }
+    }
+    return out;
+  }
+  function savedPri(now) { return state.pri || (now && Array.isArray(now.priorities) ? now.priorities : []); }
+  function topicList(now) {
+    const found = storyTopics(now && now.story);
+    const pri = savedPri(now).filter((q) => q && q.name).slice().sort((a, b) => (+a.rank || 999) - (+b.rank || 999));
+    const seen = {}, list = [];
+    for (const q of pri) {
+      const k = tkey(q.name); if (seen[k]) continue; seen[k] = 1;
+      if (q.removed) continue;
+      const f = found.find((x) => tkey(x.name) === k);
+      list.push({ name: f ? f.name : String(q.name), kind: f ? f.kind : 'new', hidden: !!q.hidden, context: String(q.context || '') });
+    }
+    for (const f of found) if (!seen[tkey(f.name)]) { seen[tkey(f.name)] = 1; list.push({ name: f.name, kind: f.kind, hidden: false, context: '' }); }
+    return list;
+  }
+  function ranker(now) {
+    const list = topicList(now), m = {}, rem = {};
+    savedPri(now).forEach((q) => { if (q && q.removed) rem[tkey(q.name)] = 1; });
+    list.forEach((t, i) => { m[tkey(t.name)] = { i, hidden: t.hidden, kind: t.kind }; });
+    const of = (n) => m[tkey(n)] || (rem[tkey(n)] ? { i: 999, hidden: true, kind: 'removed' } : null);
+    const items = list.filter((t) => t.kind === 'item');
+    // A label like "Travel" matches the topic "Health and travel"; "Projects" stands for the projects in it.
+    const ofLabel = (label) => {
+      if (isGroup(label)) { const live = items.filter((t) => !t.hidden); return { i: live.length ? Math.min.apply(null, live.map((t) => of(t.name).i)) : 900, hidden: items.length > 0 && !live.length }; }
+      const k = tkey(label); if (!k) return null;
+      if (m[k] || rem[k]) return of(label);
+      const hit = list.find((t) => t.kind !== 'item' && ((' ' + tkey(t.name) + ' ').indexOf(' ' + k + ' ') >= 0 || (' ' + k + ' ').indexOf(' ' + tkey(t.name) + ' ') >= 0));
+      return hit ? of(hit.name) : null;
+    };
+    // The project a sentence is about: the earliest project name in it.
+    const itemIn = (text) => { const low = tkey(text); let best = null, at = 1e9; for (const t of items) { const j = low.indexOf(tkey(t.name)); if (j >= 0 && j < at) { at = j; best = t.name; } } return best; };
+    return { list, of, ofLabel, itemIn };
+  }
+  // Reorder parsed page blocks: sections by their best topic, items by rank; hidden and removed topics left out;
+  // a topic just added gets a placeholder until the next refresh writes it.
+  function rankBlocks(blocks, now) {
+    const R = ranker(now);
+    if (!R.list.length) return blocks;
+    const pre = [], secs = [];
+    for (const b of blocks) { if (b.t === 'h') secs.push({ h: b, body: [] }); else if (secs.length) secs[secs.length - 1].body.push(b); else pre.push(b); }
+    const kept = [];
+    secs.forEach((sec, n) => {
+      let rank;
+      if (isGroup(sec.h.a)) {
+        const other = sec.body.filter((b) => b.t !== 'item');
+        const its = sec.body.filter((b) => b.t === 'item' && !(R.of(b.a) || {}).hidden);
+        its.sort((a, b) => ((R.of(a.a) || { i: 900 }).i) - ((R.of(b.a) || { i: 900 }).i));
+        if (!its.length && sec.body.some((b) => b.t === 'item')) return;
+        sec.body = other.concat(its);
+        rank = its.length ? Math.min.apply(null, its.map((b) => (R.of(b.a) || { i: 900 }).i)) : 900;
+      } else if (isComing(sec.h.a)) rank = 10000;
+      else if (isSkip(sec.h.a)) rank = 9000;
+      else { const r = R.of(sec.h.a); if (r && r.hidden) return; rank = r ? r.i : 900; }
+      kept.push({ sec, rank, n });
+    });
+    R.list.forEach((t, i) => {
+      if (t.kind !== 'new' || t.hidden) return;
+      const body = [{ t: 'p', a: 'Added to your topics. The next refresh fills this in.' + (t.context ? ' Watching for: ' + t.context : '') }];
+      kept.push({ sec: { h: { t: 'h', a: t.name }, body }, rank: i, n: -1 });
+    });
+    kept.sort((a, b) => a.rank - b.rank || a.n - b.n);
+    const out = pre.slice();
+    for (const k of kept) { out.push(k.sec.h); for (const b of k.sec.body) out.push(b); }
+    return out;
+  }
+  // Lines the person marked Done or Not important: outreach/now.dismissed [{text, kind: 'done'|'skip', at}].
+  const dkey = (t) => String(t || '').toLowerCase().replace(/[“”"'’‘]/g, '').replace(/\s+/g, ' ').replace(/^[\s.;,:–—-]+|[\s.;,:–—-]+$/g, '').trim();
+  function dismissedList(now) { return state.dis || (now && Array.isArray(now.dismissed) ? now.dismissed : []); }
+  function isDismissed(now, text) { const k = dkey(text); if (!k) return false; return dismissedList(now).some((d) => d && dkey(d.text) === k); }
+  return { parseDay, today, daysUntil, inWords, fmtDay, safeUrl, el, rows, unskel, MON, state, tkey, topicList, ranker, rankBlocks, dkey, dismissedList, isDismissed };
+})();
+</script>
+
+<script>
+(function () {
+  const { el, unskel, daysUntil, inWords, fmtDay } = window.RH;
+  function one(id) { const r = dash.data(id); return { r, row: r.status === 'ok' && r.data.length ? r.data[0] : null }; }
+  function field(name, key, fmt) {
+    dash.draw(name, (node) => {
+      const { r, row } = one('outreach');
+      unskel(node, r);
+      if (r.status === 'error') { node.textContent = '—'; return; }
+      node.textContent = row && row[key] != null && row[key] !== '' ? (fmt ? fmt(row[key]) : String(row[key])) : '—';
+    });
+  }
+  dash.draw('dateline', (node) => { node.textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); });
+  dash.draw('detail', (node) => {
+    const { r, row } = one('outreach');
+    unskel(node, r);
+    const full = row && row[leftMode === 'today' ? 'today' : 'detail'] ? String(row[leftMode === 'today' ? 'today' : 'detail']) : '';
+    const btn = document.getElementById('more-btn');
+    if (!full) { node.textContent = leftMode === 'today' ? 'Tell me your plans, or type them in the notepad, and they show here.' : '—'; if (btn) btn.hidden = true; document.querySelectorAll('[data-rank-link]').forEach((n) => { n.hidden = true; }); return; }
+    const open = !!node.closest('.rh-open');
+    let paras = full.split('\n').map((s) => s.trim()).filter(Boolean).map((s) => {
+      const k = s.indexOf('|');
+      const label = k > 0 && k < 40 ? s.slice(0, k).trim() : '';
+      const text = label ? s.slice(k + 1).trim() : s;
+      return { label, parts: text.match(/.+?(?:[.!?]+(?=\s|$)|$)\s*/g) || [text] };
+    });
+    if (leftMode !== 'today') paras = rankParas(paras, row);
+    paras = paras.map((p) => ({ label: p.label, parts: p.parts.filter((t) => !RH.isDismissed(row, t)) })).filter((p) => p.parts.length);
+    const total = paras.reduce((n, p) => n + p.parts.length, 0);
+    const paint = (count) => {
+      node.textContent = '';
+      let left = count;
+      for (const p of paras) {
+        if (left <= 0) break;
+        const take = p.parts.slice(0, left); left -= take.length;
+        const span = el('span', 'rh-para');
+        if (p.label) span.append(el('span', 'rh-para-l', p.label));
+        const tx = el('span', 'rh-para-t');
+        take.forEach((t, j) => {
+          const ln = el('span', 'rh-line', t.trim());
+          ln.setAttribute('data-line', t.trim()); ln.setAttribute('tabindex', '0'); ln.setAttribute('role', 'button');
+          ln.setAttribute('aria-label', t.trim() + ' (open to mark Done or Not important)');
+          tx.append(ln); if (j < take.length - 1) tx.append(document.createTextNode(' '));
+        });
+        span.append(tx);
+        node.append(span);
+      }
+    };
+    paint(total);
+    let shownCount = total;
+    const wide = window.matchMedia && window.matchMedia('(min-width:900px)').matches;
+    if (!open && wide) {
+      const lh = parseFloat(getComputedStyle(node).lineHeight) || 0;
+      const w = node.clientWidth;
+      if (lh && w) {
+        const target = lh * 8 + 2;
+        node.style.position = 'absolute'; node.style.width = w + 'px';
+        const fits = () => node.offsetHeight <= target;
+        if (!fits()) {
+          shownCount = 1;
+          for (let n = 1; n <= total; n++) { paint(n); if (!fits()) break; shownCount = n; }
+          paint(shownCount);
+        }
+        node.style.position = ''; node.style.width = '';
+      }
+    }
+    if (btn) btn.hidden = leftMode === 'today';
+    document.querySelectorAll('[data-rank-link]').forEach((n) => { n.hidden = leftMode === 'today'; });
+  });
+  // Where things stand rows follow the ranking: rows by topic, project sentences by project; hidden topics drop out.
+  function rankParas(paras, row) {
+    const R = RH.ranker(row);
+    if (!R.list.length) return paras;
+    const out = [];
+    paras.forEach((p, n) => {
+      const r = R.ofLabel(p.label);
+      if (r && r.hidden) return;
+      if (/^(projects|what you[’']re tracking)$/i.test(p.label)) {
+        let cur = null;
+        const tagged = p.parts.map((t, j) => { const hit = R.itemIn(t); if (hit) cur = hit; return { t, j, who: cur }; });
+        const keep = tagged.filter((x) => !(x.who && (R.of(x.who) || {}).hidden));
+        keep.sort((a, b) => ((a.who ? (R.of(a.who) || { i: 900 }).i : -1) - (b.who ? (R.of(b.who) || { i: 900 }).i : -1)) || a.j - b.j);
+        if (!keep.length) return;
+        p = { label: p.label, parts: keep.map((x) => x.t.trim() + ' ') };
+      }
+      out.push({ p, rank: r ? r.i : 900, n });
+    });
+    out.sort((a, b) => a.rank - b.rank || a.n - b.n);
+    return out.map((x) => x.p);
+  }
+  dash.draw('tl-date', (node) => { node.textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); });
+  dash.draw('tl-time', {
+    mount: (node) => { const tick = () => { node.textContent = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }; tick(); return setInterval(tick, 20000); },
+    update: () => {},
+    unmount: (node, id) => clearInterval(id)
+  });
+  dash.draw('tl-place', (node) => {
+    const { row } = one('outreach');
+    const v = row && row.place ? String(row.place) : '';
+    node.textContent = v;
+  });
+  dash.draw('tl-weather', (node) => {
+    const { r, row } = one('outreach');
+    if (!row || row.tempF == null) { node.textContent = '—'; return; }
+    node.textContent = Math.round(+row.tempF) + '°F, ' + String(row.sky || '').toLowerCase() + ' · High ' + Math.round(+row.highF) + '° Low ' + Math.round(+row.lowF) + '°' + (row.weatherAt ? ' (as of ' + row.weatherAt + ')' : '');
+  });
+  field('written', 'writtenAt');
+  let leftMode = 'today';
+  dash.draw('lede', (node) => {
+    const { r, row } = one('outreach');
+    unskel(node, r);
+    if (r.status !== 'ok') { node.textContent = '—'; return; }
+    const v = row ? row[leftMode === 'today' ? 'todayHeadline' : 'headline'] : '';
+    node.textContent = v ? String(v) : (leftMode === 'today' ? 'Nothing is written for today yet' : '—');
+    (window.requestAnimationFrame || ((f) => setTimeout(f, 0)))(() => fitLede(node));
+  });
+  // Shrink the headline until the whole of it fits in its two lines; never cut it off.
+  function fitLede(node) {
+    if (!node) return;
+    node.style.fontSize = ''; node.style.webkitLineClamp = ''; node.style.display = '';
+    const base = parseFloat(getComputedStyle(node).fontSize) || 30;
+    let s = base, n = 0;
+    while (node.scrollHeight > node.clientHeight + 1 && s > base * 0.6 && n < 24) { s *= 0.95; node.style.fontSize = s + 'px'; n++; }
+    if (node.scrollHeight > node.clientHeight + 1) { node.style.webkitLineClamp = 'unset'; node.style.display = 'block'; }
+  }
+  window.addEventListener('resize', () => fitLede(document.querySelector('[data-draw="lede"]')));
+  document.addEventListener('click', (ev) => {
+    const t = ev.target && ev.target.closest ? ev.target.closest('[data-ltab]') : null;
+    if (!t) return;
+    leftMode = t.getAttribute('data-ltab') === 'stand' ? 'stand' : 'today';
+    document.querySelectorAll('[data-ltab]').forEach((b) => { const on = b.getAttribute('data-ltab') === leftMode; b.classList.toggle('rh-tab-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    dash.draw('lede'); dash.draw('detail');
+  });
+  field('n-contacted', 'contacted');
+  field('n-replied', 'replied');
+  field('n-pilots', 'pilots');
+  field('pilot-who', 'pilotWho');
+  field('resume-date', 'resumes', (v) => fmtDay(v) + (String(v).slice(0, 4) !== String(new Date().getFullYear()) ? ', ' + String(v).slice(0, 4) : ''));
+  dash.draw('resume-in', (node) => {
+    const { r, row } = one('outreach');
+    unskel(node, r);
+    const n = row ? daysUntil(row.resumes) : null;
+    node.textContent = n == null ? '—' : n <= 0 ? 'Now' : n + (n === 1 ? ' day' : ' days');
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const { el, unskel } = window.RH;
+  dash.draw('nums', (node) => {
+    const r = dash.data('projects');
+    unskel(node, r);
+    node.replaceChildren();
+    if (r.status === 'error') { node.append(el('p', 'rh-fail', 'Numbers didn’t load.')); return; }
+    if (r.status !== 'ok') { node.textContent = '—'; return; }
+    const list = r.data.filter((p) => p.num != null && p.num !== '').sort((a, b) => (+a.order || 99) - (+b.order || 99));
+    for (const p of list) {
+      const tile = el('div', 'rh-tile');
+      tile.id = 'num-' + p.id;
+      tile.append(el('span', 'rh-tile-label', p.name || p.id), el('span', 'rh-tile-num', String(p.num)), el('span', 'rh-tile-sub', p.numLabel || ''));
+      if (p.numNote) tile.append(el('span', 'rh-tile-note', p.numNote));
+      node.append(tile);
+    }
+  });
+})();
+</script>
+<script>
+// Topics panel, line marks, Refresh, the out-of-date notice and the guide.
+(function () {
+  const { el } = window.RH;
+  var summaryNow = {}, rankMsg = '', rankTimer = null;
+  function markLine(elm, text) { elm.classList.add('rh-line', 'rh-line-block'); elm.setAttribute('data-line', String(text)); elm.setAttribute('tabindex', '0'); elm.setAttribute('role', 'button'); }
+  // ---- Done / Not important on any line
+  let lineText = '', lineTimer = null, lineSaveTimer = null, lineLast = null;
+  function nowRow() { const o = dash.data('outreach'); return (o.status === 'ok' && o.data.length ? o.data[0] : null) || {}; }
+  function openLineMenu(target) {
+    lineText = target.getAttribute('data-line') || '';
+    const m = document.getElementById('line-menu'); if (!m || !lineText) return;
+    m.hidden = false;
+    const host = m.offsetParent || document.querySelector('.rh');
+    const pr = host && host.getBoundingClientRect ? host.getBoundingClientRect() : { left: 0, top: 0, width: 9999 };
+    const b = target.getBoundingClientRect ? target.getBoundingClientRect() : { left: 0, bottom: 0 };
+    const w = m.offsetWidth || 220;
+    m.style.left = Math.max(0, Math.min(b.left - pr.left, (pr.width || 9999) - w)) + 'px';
+    m.style.top = Math.max(0, b.bottom - pr.top + 6) + 'px';
+    const first = m.querySelector('button'); if (first) first.focus();
+  }
+  function closeLineMenu() { const m = document.getElementById('line-menu'); if (m) m.hidden = true; }
+  function saveDismissed(arr) {
+    clearTimeout(lineSaveTimer);
+    lineSaveTimer = setTimeout(async () => {
+      let ok = true;
+      try { const db = await claude.use('db'); if (!db) throw new Error('no db'); await db.doc('data/hub/outreach/now').update({ dismissed: arr }); } catch (e) { ok = false; }
+      if (!ok) showToast('Couldn’t save that. It shows here until you reload.', false);
+    }, 500);
+  }
+  function setDismissed(arr) { RH.state.dis = arr.slice(-300); saveDismissed(RH.state.dis); dash.draw('detail'); dash.draw('page'); }
+  function showToast(msg, undo) {
+    const t = document.getElementById('line-toast'); if (!t) return;
+    t.querySelector('.rh-toast-t').textContent = msg;
+    t.querySelector('[data-line-undo]').hidden = !undo;
+    t.hidden = false;
+    clearTimeout(lineTimer); lineTimer = setTimeout(() => { t.hidden = true; }, 7000);
+  }
+  function markAs(kind) {
+    if (!lineText) return;
+    const list = RH.dismissedList(nowRow()).slice();
+    lineLast = { text: lineText, kind, at: new Date().toISOString() };
+    list.push(lineLast);
+    closeLineMenu();
+    setDismissed(list);
+    showToast(kind === 'done' ? 'Marked done.' : 'Marked not important. Front Page will leave out things like it.', true);
+  }
+  document.addEventListener('click', (ev) => {
+    const t = ev.target && ev.target.closest ? ev.target : null; if (!t) return;
+    const act = t.closest('[data-line-act]');
+    if (act) { ev.preventDefault(); markAs(act.getAttribute('data-line-act')); return; }
+    if (t.closest('[data-line-undo]')) {
+      ev.preventDefault();
+      if (lineLast) { const list = RH.dismissedList(nowRow()).filter((d) => d !== lineLast && !(d.text === lineLast.text && d.at === lineLast.at)); lineLast = null; setDismissed(list); }
+      const toast = document.getElementById('line-toast'); if (toast) toast.hidden = true;
+      return;
+    }
+    const ln = t.closest('[data-line]');
+    if (ln && !t.closest('a,button,input,textarea,[contenteditable]') && !document.querySelector('.rh-cv-design')) {
+      const sel = window.getSelection && window.getSelection();
+      if (sel && !sel.isCollapsed) return;
+      ev.preventDefault(); openLineMenu(ln); return;
+    }
+    if (!t.closest('#line-menu')) closeLineMenu();
+  });
+  document.addEventListener('keydown', (ev) => {
+    const t = ev.target;
+    if (ev.key === 'Escape') { closeLineMenu(); return; }
+    if ((ev.key === 'Enter' || ev.key === ' ') && t && t.getAttribute && t.getAttribute('data-line') != null && t.getAttribute('role') === 'button') { ev.preventDefault(); openLineMenu(t); }
+  });
+  // ---- Refresh now
+  function placePop(p) {
+    try { const tl = document.getElementById('topline'); const op = p.offsetParent || document.body; const r = tl.getBoundingClientRect(), o = op.getBoundingClientRect(); p.style.top = Math.round(r.bottom - o.top + 6) + 'px'; } catch (e) {}
+  }
+  function refreshPop(msg, ask) {
+    const p = document.getElementById('refresh-pop'); if (!p) return;
+    p.querySelector('.rh-rp-t').textContent = msg;
+    p.querySelector('.rh-rp-ask').hidden = !ask;
+    p.hidden = false; placePop(p);
+  }
+  async function refreshNow() {
+    const row = nowRow();
+    const task = String(row.refreshTask || '');
+    if (/^trig_[A-Za-z0-9]+$/.test(task)) {
+      try {
+        const mcp = await claude.use('mcp');
+        if (mcp) { await mcp.callTool('Claude Code Remote', 'fire_trigger', { trigger_id: task }); refreshPop('Refresh started. Your page updates in a few minutes.', false); return; }
+      } catch (e) {}
+    }
+    refreshPop('To refresh now, ask Claude in any chat:', true);
+  }
+  document.addEventListener('click', (ev) => {
+    const t = ev.target && ev.target.closest ? ev.target : null; if (!t) return;
+    if (t.closest('[data-refresh-now]')) { ev.preventDefault(); refreshNow(); return; }
+    if (t.closest('[data-rp-copy]')) {
+      ev.preventDefault();
+      const ok = () => { const b = t.closest('[data-rp-copy]'); b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1500); };
+      try { navigator.clipboard.writeText('Refresh my Front Page').then(ok, () => {}); } catch (e) {}
+      return;
+    }
+    if (t.closest('[data-rp-close]')) { ev.preventDefault(); const p = document.getElementById('refresh-pop'); if (p) p.hidden = true; }
+  });
+  // ---- Feedback
+  document.addEventListener('click', (ev) => {
+    const t = ev.target && ev.target.closest ? ev.target : null; if (!t) return;
+    const p = document.getElementById('fb-pop'); if (!p) return;
+    if (t.closest('[data-fb-open]')) { ev.preventDefault(); p.hidden = !p.hidden; if (!p.hidden) placePop(p); return; }
+    if (t.closest('[data-fb-close]')) { ev.preventDefault(); p.hidden = true; return; }
+    if (t.closest('[data-fb-copy]')) {
+      ev.preventDefault();
+      const b = t.closest('[data-fb-copy]'); const a = p.querySelector('[data-fb-addr]');
+      const ok = () => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1500); };
+      const sel = () => { try { const r = document.createRange(); r.selectNodeContents(a); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {} };
+      try { navigator.clipboard.writeText(a.textContent.trim()).then(ok, sel); } catch (e) { sel(); }
+    }
+  });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { const p = document.getElementById('fb-pop'); if (p) p.hidden = true; } });
+  // ---- Alert when the page is out of date or the last refresh had a problem
+  dash.draw('alert', (node) => {
+    const row = nowRow();
+    const prob = String(row.refreshProblem || '').trim();
+    const at = row.refreshedAt ? new Date(String(row.refreshedAt)) : null;
+    const hours = at && !isNaN(at) ? (Date.now() - at.getTime()) / 36e5 : null;
+    const stale = hours != null && hours > 26;
+    node.replaceChildren();
+    if (!prob && !stale) { node.hidden = true; return; }
+    const when = at && !isNaN(at) ? at.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' at ' + at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '';
+    const msg = el('p', 'rh-alert-t');
+    msg.append(el('strong', '', stale ? 'Out of date. ' : 'The last refresh had a problem. '));
+    msg.append(document.createTextNode((stale ? 'Your Front Page last refreshed on ' + when + '. ' : '') + (prob ? prob + ' ' : '') + 'If this keeps happening, check that your email and calendar are still connected (Settings, Connectors) and that the daily refresh is on (Scheduled).'));
+    const b = el('button', 'rh-padopen', 'Refresh now'); b.type = 'button'; b.setAttribute('data-refresh-now', '');
+    node.append(msg, b); node.hidden = false;
+  });
+  // ---- First-open guide
+  function openGuide() { const g = document.getElementById('fp-guide'); if (!g) return; g.hidden = false; const b = g.querySelector('[data-guide-close]'); if (b) b.focus(); }
+  function closeGuide() { const g = document.getElementById('fp-guide'); if (g) g.hidden = true; try { window.localStorage.setItem('fp-guide-seen', '1'); } catch (e) {} }
+  document.addEventListener('click', (ev) => {
+    const t = ev.target && ev.target.closest ? ev.target : null; if (!t) return;
+    if (t.closest('[data-guide-open]')) { ev.preventDefault(); openGuide(); return; }
+    if (t.closest('[data-guide-close]') || t.id === 'fp-guide') { ev.preventDefault(); closeGuide(); }
+  });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { const g = document.getElementById('fp-guide'); if (g && !g.hidden) closeGuide(); } });
+  setTimeout(() => { let seen = false; try { seen = !!window.localStorage.getItem('fp-guide-seen'); } catch (e) { seen = true; } if (!seen) openGuide(); }, 600);
+  function rankPanel(now) {
+    const S = RH.state, list = RH.topicList(now);
+    const box = el('div', 'rh-rank');
+    box.append(el('p', 'rh-rank-note', 'Put what matters most at the top. Click a topic to tell Front Page what to watch for, or to hide or remove it. The next refresh writes the headline and Today in this order too.'));
+    const ol = el('ol', 'rh-rank-list');
+    list.forEach((t, i) => {
+      const k = RH.tkey(t.name), open = S.open === k;
+      const li = el('li', 'rh-rank-row' + (t.hidden ? ' rh-rank-off' : '') + (open ? ' rh-rank-open' : ''));
+      const top = el('div', 'rh-rank-top');
+      top.append(el('span', 'rh-rank-n', t.hidden ? '–' : String(list.slice(0, i + 1).filter((x) => !x.hidden).length)));
+      const nb = el('button', 'rh-rank-name'); nb.type = 'button';
+      nb.setAttribute('data-rank-act', 'open'); nb.setAttribute('data-rank-i', String(i)); nb.setAttribute('aria-expanded', open ? 'true' : 'false');
+      nb.append(el('span', 'rh-rank-nm', t.name));
+      if (t.context && !open) nb.append(el('span', 'rh-rank-ctx', t.context));
+      else if (t.kind === 'new' && !open) nb.append(el('span', 'rh-rank-ctx', 'New: the next refresh fills it in'));
+      top.append(nb);
+      const btns = el('span', 'rh-rank-btns');
+      const mk = (label, act, dis, aria) => { const b = el('button', 'rh-rank-b', label); b.type = 'button'; b.setAttribute('data-rank-act', act); b.setAttribute('data-rank-i', String(i)); b.setAttribute('aria-label', aria + ' ' + t.name); if (dis) b.disabled = true; return b; };
+      btns.append(mk('↑', 'up', i === 0, 'Move up'), mk('↓', 'down', i === list.length - 1, 'Move down'));
+      top.append(btns); li.append(top);
+      if (open) {
+        const more = el('div', 'rh-rank-more');
+        const lab = el('label', 'rh-rank-lbl', 'What should Front Page watch for here?'); lab.setAttribute('for', 'rank-ctx');
+        const ta = el('textarea', 'rh-rank-ta'); ta.id = 'rank-ctx'; ta.rows = 3; ta.maxLength = 600;
+        ta.placeholder = 'For example: applications sent, interviews, recruiter emails, follow-ups due';
+        ta.value = S.ctxDraft[k] != null ? S.ctxDraft[k] : t.context;
+        ta.setAttribute('data-rank-k', k);
+        const row = el('div', 'rh-rank-acts');
+        row.append(mk('Save', 'ctx', false, 'Save what to watch for'), mk(t.hidden ? 'Show' : 'Hide', 'hide', false, t.hidden ? 'Show' : 'Hide'), mk('Remove', 'remove', false, 'Remove'));
+        more.append(lab, ta, row); li.append(more);
+      }
+      ol.append(li);
+    });
+    box.append(ol);
+    const form = el('form', 'rh-rank-add'); form.setAttribute('data-rank-add', '');
+    const ni = el('input', 'rh-rank-in'); ni.id = 'rank-new-name'; ni.maxLength = 60; ni.placeholder = 'Add a topic, like Job search'; ni.value = S.draft.name; ni.setAttribute('aria-label', 'New topic');
+    const ci = el('input', 'rh-rank-in'); ci.id = 'rank-new-ctx'; ci.maxLength = 600; ci.placeholder = 'What to watch for (optional)'; ci.value = S.draft.ctx; ci.setAttribute('aria-label', 'What to watch for');
+    const ab = el('button', 'rh-rank-b rh-rank-addb', 'Add'); ab.type = 'submit';
+    form.append(ni, ci, ab);
+    box.append(form);
+    box.append(el('p', 'rh-rank-msg', rankMsg));
+    if (S.focus) setTimeout(() => { const f = document.getElementById(S.focus); if (f && document.activeElement !== f) { f.focus(); try { const n = f.value.length; f.setSelectionRange(n, n); } catch (e) {} } }, 0);
+    return box;
+  }
+  function saveRank(arr) {
+    clearTimeout(rankTimer);
+    rankMsg = 'Saving…';
+    document.querySelectorAll('.rh-rank-msg').forEach((n) => { n.textContent = rankMsg; });
+    rankTimer = setTimeout(async () => {
+      let ok = true;
+      try { const db = await claude.use('db'); if (!db) throw new Error('no db'); await db.doc('data/hub/outreach/now').update({ priorities: arr, prioritiesAt: new Date().toISOString() }); } catch (e) { ok = false; }
+      rankMsg = ok ? 'Saved.' : 'Couldn’t save. Your changes show here until you reload.';
+      document.querySelectorAll('.rh-rank-msg').forEach((n) => { n.textContent = rankMsg; });
+    }, 700);
+  }
+  function curRemoved() { return (RH.state.pri || (Array.isArray(summaryNow.priorities) ? summaryNow.priorities : [])).filter((q) => q && q.removed).map((q) => String(q.name)); }
+  function commitTopics(list, removed) {
+    const keys = {}; list.forEach((x) => { keys[RH.tkey(x.name)] = 1; });
+    const rem = removed.filter((n, j, a) => !keys[RH.tkey(n)] && a.findIndex((m) => RH.tkey(m) === RH.tkey(n)) === j);
+    const arr = list.map((x, n) => { const o = { name: x.name, rank: n + 1, hidden: !!x.hidden }; if (x.context) o.context = x.context; return o; })
+      .concat(rem.map((n) => ({ name: n, rank: 999, removed: true })));
+    RH.state.pri = arr;
+    saveRank(arr);
+    dash.draw('page'); dash.draw('detail');
+  }
+  document.addEventListener('focusin', (ev) => { const t = ev.target; RH.state.focus = t && t.closest && t.closest('.rh-rank') && t.id ? t.id : ''; });
+  document.addEventListener('input', (ev) => {
+    const t = ev.target; if (!t || !t.closest || !t.closest('.rh-rank')) return;
+    if (t.id === 'rank-new-name') RH.state.draft.name = t.value;
+    else if (t.id === 'rank-new-ctx') RH.state.draft.ctx = t.value;
+    else if (t.id === 'rank-ctx') RH.state.ctxDraft[t.getAttribute('data-rank-k')] = t.value;
+  });
+  document.addEventListener('submit', (ev) => {
+    const f = ev.target; if (!f || !f.hasAttribute || !f.hasAttribute('data-rank-add')) return;
+    ev.preventDefault();
+    const S = RH.state;
+    const name = String(S.draft.name || '').replace(/\s+/g, ' ').trim().slice(0, 60), ctx = String(S.draft.ctx || '').trim().slice(0, 600);
+    if (!name) { rankMsg = 'Type a name for the topic first.'; document.querySelectorAll('.rh-rank-msg').forEach((n) => { n.textContent = rankMsg; }); return; }
+    const list = RH.topicList(summaryNow);
+    if (list.length >= 20) { rankMsg = 'You can have up to 20 topics. Remove one first.'; document.querySelectorAll('.rh-rank-msg').forEach((n) => { n.textContent = rankMsg; }); return; }
+    const hit = list.find((x) => RH.tkey(x.name) === RH.tkey(name));
+    if (hit) { hit.hidden = false; if (ctx) hit.context = ctx; }
+    else list.push({ name, kind: 'new', hidden: false, context: ctx });
+    S.draft = { name: '', ctx: '' }; S.focus = 'rank-new-name';
+    commitTopics(list, curRemoved().filter((n) => RH.tkey(n) !== RH.tkey(name)));
+  });
+  document.addEventListener('click', (ev) => {
+    const t = ev.target && ev.target.closest ? ev.target.closest('[data-rank-toggle],[data-rank-act]') : null;
+    if (!t) return;
+    ev.preventDefault();
+    const S = RH.state;
+    if (t.hasAttribute('data-rank-toggle')) { S.rankOpen = !S.rankOpen; S.open = ''; S.focus = ''; rankMsg = ''; dash.draw('page'); return; }
+    const list = RH.topicList(summaryNow), i = +t.getAttribute('data-rank-i'), act = t.getAttribute('data-rank-act');
+    const cur = list[i]; if (!cur) return;
+    const k = RH.tkey(cur.name);
+    if (act === 'open') { S.open = S.open === k ? '' : k; S.focus = S.open ? 'rank-ctx' : ''; dash.draw('page'); return; }
+    let removed = curRemoved(), focusSel = '';
+    if (act === 'up' && i > 0) { list.splice(i - 1, 0, list.splice(i, 1)[0]); focusSel = '[data-rank-act="up"][data-rank-i="' + (i - 1) + '"]'; }
+    else if (act === 'down' && i < list.length - 1) { list.splice(i + 1, 0, list.splice(i, 1)[0]); focusSel = '[data-rank-act="down"][data-rank-i="' + (i + 1) + '"]'; }
+    else if (act === 'hide') { cur.hidden = !cur.hidden; focusSel = '[data-rank-act="hide"][data-rank-i="' + i + '"]'; }
+    else if (act === 'ctx') { const v = S.ctxDraft[k] != null ? S.ctxDraft[k] : cur.context; cur.context = String(v || '').trim().slice(0, 600); delete S.ctxDraft[k]; S.open = ''; S.focus = ''; focusSel = '[data-rank-act="open"][data-rank-i="' + i + '"]'; }
+    else if (act === 'remove') { list.splice(i, 1); if (cur.kind !== 'new') removed = removed.concat([cur.name]); delete S.ctxDraft[k]; S.open = ''; S.focus = ''; }
+    else return;
+    S.focus = '';
+    commitTopics(list, removed);
+    if (focusSel) try { const nb = document.querySelector(focusSel); if (nb && !nb.disabled) nb.focus(); } catch (e) {}
+  });
+  window.FPX = { rankPanel, markLine, setSummaryNow: (n) => { summaryNow = n || {}; }, getSummaryNow: () => summaryNow };
+})();
+</script>
+<script src="fp-main.js"></script>
+
+<script>
+(function () {
+  const { el, unskel, daysUntil, inWords, parseDay, MON } = window.RH;
+  dash.draw('calendar', (node) => {
+    const r = dash.data('events');
+    unskel(node, r);
+    node.replaceChildren();
+    if (r.status === 'error') { node.append(el('li', 'rh-fail', 'Dates didn’t load.')); return; }
+    if (r.status !== 'ok') return;
+    const list = r.data.filter((e) => { const n = daysUntil(e.endDate || e.date); return n == null || n >= 0; })
+      .sort((a, b) => String(a.date || '9999').localeCompare(String(b.date || '9999')));
+    if (!list.length) { node.append(el('li', 'rh-muted', 'Nothing dated coming up.')); return; }
+    for (const e of list) {
+      const li = el('li', 'rh-ev');
+      const d = parseDay(e.date);
+      const day = el('div', 'rh-day');
+      day.append(el('span', 'rh-day-m', d ? MON[d.getMonth()] : 'TBD'), el('span', 'rh-day-d', d ? String(d.getDate()) : '–'));
+      const body = el('div', 'rh-ev-body');
+      if (e.project) body.append(el('span', 'rh-tag', e.project));
+      body.append(el('span', 'rh-ev-t', e.title || ''));
+      const n = daysUntil(e.date);
+      const end = e.endDate ? ' to ' + (window.RH.fmtDay(e.endDate)) : '';
+      const meta = [n != null ? (n < 0 ? 'under way' + end : inWords(n) + end) : '', e.note || ''].filter(Boolean).join(' · ');
+      if (meta) body.append(el('span', 'rh-ev-meta', meta));
+      li.append(day, body);
+      node.append(li);
+    }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const { el, unskel, fmtDay } = window.RH;
+  dash.draw('recent', (node) => {
+    const r = dash.data('feed');
+    node.replaceChildren();
+    if (r.status === 'error') { node.append(el('li', 'rh-fail', 'Recent developments didn’t load.')); return; }
+    if (r.status !== 'ok') return;
+    const list = r.data.slice().sort((a, b) => String(b.at || '').localeCompare(String(a.at || ''))).slice(0, 6);
+    for (const f of list) {
+      const li = el('li', 'rh-rec');
+      const at = String(f.at || '');
+      li.append(el('span', 'rh-fi-when', fmtDay(at) + (f.time ? ', ' + f.time : '') + (f.project ? ' · ' + f.project : '')), el('span', 'rh-rec-txt', f.text || ''));
+      node.append(li);
+    }
+  });
+  dash.draw('feed', (node) => {
+    const r = dash.data('feed');
+    unskel(node, r);
+    node.replaceChildren();
+    if (r.status === 'error') { node.append(el('li', 'rh-fail', 'The feed didn’t load.')); return; }
+    if (r.status !== 'ok') return;
+    const list = r.data.slice().sort((a, b) => String(b.at || '').localeCompare(String(a.at || ''))).slice(0, 25);
+    for (const f of list) {
+      const li = el('li', 'rh-fi');
+      const at = String(f.at || '');
+      const when = fmtDay(at) + (at.length > 10 && f.time ? ', ' + f.time : '');
+      li.append(el('span', 'rh-fi-when', when));
+      const t = el('div', 'rh-fi-txt');
+      if (f.project) t.append(el('span', 'rh-tag', f.project), document.createElement('br'));
+      t.append(document.createTextNode(f.text || ''));
+      li.append(t);
+      node.append(li);
+    }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const { el, unskel, fmtDay, safeUrl } = window.RH;
+  function opts(sel, key, label) {
+    const r = dash.data('library');
+    const keep = sel.value;
+    const vals = r.status === 'ok' ? Array.from(new Set(r.data.map((x) => x[key]).filter(Boolean))).sort() : [];
+    sel.replaceChildren(new Option(label, ''), ...vals.map((v) => new Option(v, v)));
+    sel.value = vals.includes(keep) ? keep : '';
+  }
+  dash.draw('lib-project', (sel) => opts(sel, 'project', 'All projects'));
+  dash.draw('lib-kind', (sel) => opts(sel, 'kind', 'All kinds'));
+  function filters() {
+    const q = (document.getElementById('lib-search') || {}).value || '';
+    const p = (document.getElementById('lib-project') || {}).value || '';
+    const k = (document.getElementById('lib-kind') || {}).value || '';
+    return { q: q.trim().toLowerCase(), p, k };
+  }
+  function filtered() {
+    const r = dash.data('library');
+    if (r.status !== 'ok') return { r, list: [] };
+    const { q, p, k } = filters();
+    const list = r.data.filter((x) => (!p || x.project === p) && (!k || x.kind === k) &&
+      (!q || [x.title, x.project, x.kind, x.note].join(' ').toLowerCase().includes(q)))
+      .sort((a, b) => String(b.updated || '').localeCompare(String(a.updated || '')));
+    return { r, list };
+  }
+  dash.draw('library', (tb) => {
+    const { r, list } = filtered();
+    tb.replaceChildren();
+    if (r.status === 'error') { const tr = el('tr'); const td = el('td', 'rh-fail', 'The library didn’t load.'); td.colSpan = 5; tr.append(td); tb.append(tr); return; }
+    if (r.status !== 'ok') return;
+    if (!list.length) { const tr = el('tr'); const td = el('td', 'rh-muted', 'Nothing matches.'); td.colSpan = 5; tr.append(td); tb.append(tr); return; }
+    for (const x of list) {
+      const tr = el('tr');
+      tr.dataset.key = encodeURIComponent(x.id);
+      const t = el('td');
+      const u = safeUrl(x.url);
+      if (u) { const a = el('a', null, x.title || x.id); a.href = u; a.target = '_blank'; a.rel = 'noopener'; t.append(a); }
+      else t.textContent = x.title || x.id;
+      if (x.note) { t.append(document.createElement('br'), el('span', 'rh-muted', x.note)); }
+      tr.append(t, el('td', 'rh-nowrap', x.project || ''), el('td', 'rh-nowrap', x.kind || ''),
+        el('td', 'rh-nowrap rh-col-hide rh-muted', x.updated ? fmtDay(x.updated) : ''), el('td', 'rh-nowrap rh-col-hide rh-muted', x.access || ''));
+      tb.append(tr);
+    }
+  });
+  dash.draw('lib-count', (node) => {
+    const { r, list } = filtered();
+    unskel(node, r);
+    node.textContent = r.status === 'ok' ? list.length + ' of ' + r.data.length + ' items' : '—';
+  });
+  const redraw = () => { dash.draw('library'); dash.draw('lib-count'); };
+  document.querySelectorAll('#lib-search').forEach((n) => n.addEventListener('input', redraw));
+  document.querySelectorAll('#lib-project, #lib-kind').forEach((n) => n.addEventListener('change', redraw));
+})();
+</script>
+
+<script>
+(function () {
+  const { el } = window.RH;
+  function when(iso) {
+    const d = new Date(iso);
+    if (isNaN(d)) return '';
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  }
+  function rich(text) {
+    const wrap = el('span', 'rh-note-txt');
+    for (const part of String(text).split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*)/)) {
+      if (!part) continue;
+      if (part.length > 4 && part.slice(0, 2) === '**' && part.slice(-2) === '**') wrap.append(el('strong', '', part.slice(2, -2)));
+      else if (part.length > 2 && part[0] === '*' && part.slice(-1) === '*') wrap.append(el('em', '', part.slice(1, -1)));
+      else wrap.append(document.createTextNode(part));
+    }
+    return wrap;
+  }
+  dash.draw('notes', (ul) => {
+    const r = dash.data('notes');
+    ul.replaceChildren();
+    if (r.status === 'error') { ul.append(el('li', 'rh-fail', 'Notes didn’t load.')); return; }
+    if (r.status !== 'ok') return;
+    const list = r.data.slice().sort((a, b) => String(b.at || '').localeCompare(String(a.at || ''))).slice(0, 40);
+    for (const n of list) {
+      const li = el('li', 'rh-noteitem');
+      li.append(el('span', 'rh-fi-when', when(n.at)), rich(n.text || ''), el('span', 'rh-tag', n.filed ? 'Filed: ' + n.filed : 'Not filed yet'));
+      ul.append(li);
+    }
+  });
+  function show(ok) {
+    document.querySelectorAll('#pad-ok').forEach((n) => { n.hidden = !ok; });
+    document.querySelectorAll('#pad-bad').forEach((n) => { n.hidden = ok; });
+  }
+  async function save(form) {
+    const box = form.querySelector('#pad-box');
+    const md = (n) => {
+      if (n.nodeType === 3) return n.nodeValue || '';
+      if (n.nodeType !== 1) return '';
+      const tag = n.tagName, kids = Array.prototype.map.call(n.childNodes, md).join('');
+      if (tag === 'BR') return '\n';
+      if (tag === 'B' || tag === 'STRONG') return kids.trim() ? '**' + kids + '**' : kids;
+      if (tag === 'I' || tag === 'EM') return kids.trim() ? '*' + kids + '*' : kids;
+      if (tag === 'LI') { const ol = n.parentNode && n.parentNode.tagName === 'OL'; const at = Array.prototype.indexOf.call(n.parentNode ? n.parentNode.children : [], n) + 1; return (ol ? at + '. ' : '- ') + kids.trim() + '\n'; }
+      if (tag === 'DIV' || tag === 'P') return kids + (kids.slice(-1) === '\n' ? '' : '\n');
+      return kids;
+    };
+    const text = box ? md(box).replace(/\n{3,}/g, '\n\n').trim() : '';
+    if (!text) return;
+    let ok = true;
+    try {
+      const db = await claude.use('db');
+      await db.collection('data/hub/notes').add({ text: text.slice(0, 4000), at: new Date().toISOString(), filed: '' });
+    } catch (e) { ok = false; }
+    if (ok && box) box.textContent = '';
+    show(ok);
+  }
+  document.querySelectorAll('#pad-form').forEach((form) => {
+    form.addEventListener('submit', (ev) => { ev.preventDefault(); save(form); });
+    form.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey)) { ev.preventDefault(); save(form); } });
+  });
+})();
+</script>
+
+
+
+<script>
+(function () {
+})();
+</script>
+
+<script>
+(function () {
+  function dlg() { return document.querySelector('#pad-dialog'); }
+  function readPos() { try { const v = JSON.parse(window.localStorage.getItem('dash-pad') || 'null'); return v && typeof v === 'object' ? v : null; } catch (e) { return null; } }
+  function savePos(d) { try { window.localStorage.setItem('dash-pad', JSON.stringify({ l: d.offsetLeft, t: d.offsetTop, w: d.offsetWidth, h: d.offsetHeight })); } catch (e) {} }
+  function openPad() {
+    const d = dlg(); if (!d) return;
+    if (d.open) { closePad(); return; }
+    if (typeof d.show === 'function') { try { d.show(); } catch (e) { d.setAttribute('open', ''); } } else d.setAttribute('open', '');
+    const b = document.querySelector('[data-pad-open]');
+    const host = d.offsetParent;
+    const pos = readPos();
+    if (pos && pos.w > 100 && pos.h > 100) {
+      d.style.width = pos.w + 'px'; d.style.height = pos.h + 'px';
+      d.style.left = Math.max(0, pos.l) + 'px'; d.style.top = Math.max(0, pos.t) + 'px';
+    } else if (b && host && b.getBoundingClientRect) {
+      const br = b.getBoundingClientRect(), pr = host.getBoundingClientRect();
+      d.style.top = Math.max(0, Math.round(br.bottom - pr.top + 10)) + 'px';
+      d.style.left = Math.max(0, Math.round(br.right - pr.left - (d.offsetWidth || 380))) + 'px';
+    }
+    const box = d.querySelector('#pad-box'); if (box && box.focus) box.focus();
+  }
+  function closePad() {
+    const d = dlg(); if (!d) return;
+    if (d.open) savePos(d);
+    if (typeof d.close === 'function') { try { d.close(); } catch (e) { d.removeAttribute('open'); } } else d.removeAttribute('open');
+  }
+  document.querySelectorAll('[data-pad-open]').forEach((b) => b.addEventListener('click', openPad));
+  document.querySelectorAll('#pad-close').forEach((b) => b.addEventListener('click', closePad));
+  document.addEventListener('keydown', (ev) => { const d = dlg(); if (ev.key === 'Escape' && d && d.open) closePad(); });
+  document.querySelectorAll('[data-pad-cmd]').forEach((b) => {
+    b.addEventListener('mousedown', (ev) => ev.preventDefault());
+    b.addEventListener('click', () => {
+      const box = document.querySelector('#pad-box'); if (box && box.focus) box.focus();
+      try { document.execCommand(b.getAttribute('data-pad-cmd'), false, null); } catch (e) {}
+    });
+  });
+  let drag = null;
+  document.querySelectorAll('#pad-handle').forEach((h) => {
+    h.addEventListener('pointerdown', (ev) => {
+      if (ev.target && ev.target.closest && ev.target.closest('button')) return;
+      const d = dlg(); if (!d) return;
+      drag = { x: ev.clientX, y: ev.clientY, l: d.offsetLeft, t: d.offsetTop };
+      ev.preventDefault();
+    });
+  });
+  document.addEventListener('pointermove', (ev) => {
+    if (!drag) return;
+    const d = dlg(); if (!d) return;
+    d.style.left = Math.max(0, drag.l + ev.clientX - drag.x) + 'px';
+    d.style.top = Math.max(0, drag.t + ev.clientY - drag.y) + 'px';
+  });
+  document.addEventListener('pointerup', () => { if (drag) { drag = null; const d = dlg(); if (d) savePos(d); } });
+})();
+</script>
+
+<script>
+(function () {
+  function fit() {
+    document.querySelectorAll('.rh').forEach((rh) => {
+      const top = rh.getBoundingClientRect().top + (window.scrollY || 0);
+      const w = window.innerWidth || 1190;
+      const h = Math.max(560, Math.min(1100, w * 0.6, (window.innerHeight || 680) - top));
+      rh.style.setProperty('--foldh', h + 'px');
+    });
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+})();
+</script>
+
+<script>
+(function () {
+  const { el, daysUntil, inWords, fmtDay } = window.RH;
+  dash.draw('cal-top', (node) => {
+    const r = dash.data('events');
+    node.replaceChildren();
+    if (r.status === 'error') { node.append(el('li', 'rh-fail', 'The calendar didn’t load.')); return; }
+    if (r.status !== 'ok') return;
+    const list = r.data.filter((e) => { const n = daysUntil(e.endDate || e.date); return n == null || n >= 0; })
+      .sort((a, b) => String(a.date || '9999').localeCompare(String(b.date || '9999'))).slice(0, 6);
+    if (!list.length) { node.append(el('li', 'rh-muted', 'Nothing dated coming up.')); return; }
+    for (const e of list) {
+      const li = el('li', 'rh-rec');
+      const n = daysUntil(e.date);
+      const when = [fmtDay(e.date) + (e.endDate ? ' to ' + fmtDay(e.endDate) : ''), n != null ? (n < 0 ? 'under way' : inWords(n)) : '', e.project || ''].filter(Boolean).join(' · ');
+      li.append(el('span', 'rh-fi-when', when), el('span', 'rh-rec-txt', (e.title || '') + (e.note ? '. ' + e.note : '')));
+      node.append(li);
+    }
+  });
+  document.querySelectorAll('[data-tab]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const which = tab.getAttribute('data-tab');
+      document.querySelectorAll('[data-tab]').forEach((t) => { const on = t === tab; t.classList.toggle('rh-tab-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      document.querySelectorAll('[data-pane]').forEach((p) => { p.hidden = p.getAttribute('data-pane') !== which; });
+      dash.draw('cal-top'); dash.draw('recent');
+    });
+  });
+})();
+
+(function () {
+  function get() { try { return window.localStorage.getItem('dash-mode') || ''; } catch (e) { return ''; } }
+  function put(v) { try { window.localStorage.setItem('dash-mode', v); } catch (e) {} }
+  function apply(dark) {
+    document.querySelectorAll('.rh').forEach(function (n) { n.classList.toggle('rh-dark', dark); });
+    document.querySelectorAll('#mode-btn').forEach(function (b) { b.setAttribute('aria-pressed', dark ? 'true' : 'false'); });
+    document.querySelectorAll('#mode-to-dark').forEach(function (n) { n.hidden = dark; });
+    document.querySelectorAll('#mode-to-light').forEach(function (n) { n.hidden = !dark; });
+  }
+  apply(get() === 'dark');
+  document.querySelectorAll('#mode-btn').forEach(function (b) {
+    b.addEventListener('click', function () { var dark = !document.querySelector('.rh').classList.contains('rh-dark'); put(dark ? 'dark' : 'light'); apply(dark); });
+  });
+})();
+</script>
