@@ -1,11 +1,11 @@
 <meta name="dash-one-writer">
 <meta name="dash-form" content="freeform">
-<meta name="front-page-version" content="0.9.1">
+<meta name="front-page-version" content="0.9.2">
 <link rel="stylesheet" href="fp.css">
 
 <div class="rh">
   <header class="rh-head" id="top">
-    <div class="rh-topline" id="topline"><span data-draw="tl-date">—</span><span data-draw="tl-time">—</span><span class="rh-tl-place" data-draw="tl-place" data-source="outreach"></span><span data-draw="tl-weather" data-source="outreach">—</span><span class="rh-tl-short" aria-hidden="true"><span class="rh-tl-dshort"></span><span class="rh-tl-wshort"></span></span><button class="rh-padopen rh-tl-menu" type="button" aria-expanded="false" aria-label="Menu">Menu</button><span class="rh-tl-btns"><button class="rh-padopen rh-modebtn" type="button" id="mode-btn" aria-pressed="false" aria-label="Switch between light and dark"><span id="mode-to-dark">Dark</span><span id="mode-to-light" hidden>Light</span></button><button class="rh-padopen" type="button" data-refresh-now>Refresh</button><button class="rh-padopen" type="button" data-pad-open>Notepad</button><button class="rh-padopen" type="button" data-guide-open>Guide</button><button class="rh-padopen" type="button" data-fb-open>Feedback</button></span></div>
+    <div class="rh-topline" id="topline"><span data-draw="tl-date">—</span><span data-draw="tl-time">—</span><span class="rh-tl-place" data-draw="tl-place" data-source="outreach"></span><span data-draw="tl-weather" data-source="outreach">—</span><span class="rh-tl-short" aria-hidden="true"><span class="rh-tl-dshort"></span><span class="rh-tl-wshort"></span></span><span class="rh-tl-acts"><button class="rh-padopen rh-tl-pad" type="button" data-pad-open>Notepad</button><button class="rh-padopen rh-tl-menu" type="button" aria-expanded="false" aria-label="Menu">Menu</button></span><span class="rh-tl-btns" role="menu"><button class="rh-padopen" type="button" role="menuitem" data-refresh-now>Refresh</button><button class="rh-padopen rh-modebtn rh-mgrp" type="button" role="menuitem" id="mode-btn" aria-pressed="false" aria-label="Switch between light and dark"><span id="mode-to-dark">Dark mode</span><span id="mode-to-light" hidden>Light mode</span></button><button class="rh-padopen rh-mgrp" type="button" role="menuitem" data-guide-open>Guide</button><button class="rh-padopen" type="button" role="menuitem" data-fb-open>Feedback</button></span></div>
     <div class="rh-alert" data-draw="alert" data-source="outreach" role="status" hidden></div>
     <div class="rh-rpop" id="refresh-pop" role="status" hidden><p class="rh-rp-t"></p><p class="rh-rp-ask" hidden><span class="rh-rp-q">“Refresh my Front Page”</span><button class="rh-padopen" type="button" data-rp-copy>Copy</button><a class="rh-link" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></p><button class="rh-rp-x" type="button" data-rp-close aria-label="Close">×</button></div><div class="rh-rpop" id="fb-pop" role="dialog" aria-label="Feedback" hidden><p class="rh-rp-t"><strong>Feedback</strong><br>Something broken, confusing or missing? Tell me. I read every message.</p><p class="rh-rp-ask"><span class="rh-rp-q" data-fb-addr>frontpage.feedback@gmail.com</span><button class="rh-padopen" type="button" data-fb-copy>Copy</button></p><p class="rh-rp-t">Or ask Claude in any chat: “Send feedback about Front Page.” It writes the email for you to send. <a class="rh-link" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></p><button class="rh-rp-x" type="button" data-fb-close aria-label="Close">×</button></div>
     <div class="rh-front">
@@ -557,6 +557,7 @@ window.RH = (function () {
     const close=()=>{tl.classList.remove('rh-menu-open'); mb.setAttribute('aria-expanded','false');};
     mb.addEventListener('click',(ev)=>{ev.stopPropagation(); const o=!tl.classList.contains('rh-menu-open'); tl.classList.toggle('rh-menu-open',o); mb.setAttribute('aria-expanded',String(o));});
     tl.querySelector('.rh-tl-btns').addEventListener('click',()=>setTimeout(close,0));
+    const pb=tl.querySelector('.rh-tl-pad'); if(pb) pb.addEventListener('click',()=>setTimeout(close,0));
     document.addEventListener('click',(ev)=>{ if(!tl.contains(ev.target)) close(); });
     document.addEventListener('keydown',(ev)=>{ if(ev.key==='Escape') close(); });
   })();
