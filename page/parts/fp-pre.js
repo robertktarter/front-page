@@ -524,6 +524,7 @@ window.RH = (function () {
   });
   window.RH.on(document, 'keydown', (ev) => { if (ev.key === 'Escape') { const p = document.getElementById('fb-pop'); if (p) p.hidden = true; } });
   // ---- Alert when the page is out of date or the last refresh had a problem
+  let plugSeenMem = '';
   dash.draw('alert', (node) => {
     const row = nowRow();
     const prob = String(row.refreshProblem || '').trim();
@@ -531,13 +532,32 @@ window.RH = (function () {
     const hours = at && !isNaN(at) ? (Date.now() - at.getTime()) / 36e5 : null;
     const stale = hours != null && hours > 26;
     node.replaceChildren();
-    if (!prob && !stale) { node.hidden = true; return; }
+    // A newer plugin: the page updates by itself, the plugin's own instructions don't. Say so once per version.
+    const latest = /^\d+\.\d+\.\d+$/.test(String(row.pluginLatest || '')) ? String(row.pluginLatest) : '';
+    let seenPlugin = ''; try { seenPlugin = localStorage.getItem('fp-plugin-seen') || ''; } catch (e) {}
+    const plug = latest && seenPlugin !== latest && plugSeenMem !== latest;
+    if (!prob && !stale && !plug) { node.hidden = true; return; }
+    if (plug) {
+      const pm = el('p', 'rh-alert-t');
+      pm.append(el('strong', '', 'A newer Front Page plugin is out (' + latest + '). '));
+      pm.append(document.createTextNode('Your page updates by itself; the plugin does not. Download the file again where you bought it, then in Claude open Plugins, remove Front Page and add the new file.'));
+      const ok = el('button', 'rh-padopen', 'Got it'); ok.type = 'button'; ok.setAttribute('data-plugin-seen', latest);
+      node.append(pm, ok);
+    }
+    if (!prob && !stale) { node.hidden = false; return; }
+    if (plug) { const br = el('span', ''); br.style.flexBasis = '100%'; br.style.height = '0'; node.append(br); }
     const when = at && !isNaN(at) ? at.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' at ' + at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '';
     const msg = el('p', 'rh-alert-t');
     msg.append(el('strong', '', stale ? 'Out of date. ' : 'The last refresh had a problem. '));
     msg.append(document.createTextNode((stale ? 'Your Front Page last refreshed on ' + when + '. ' : '') + (prob ? prob + ' ' : '') + 'If this keeps happening, check that your email and calendar are still connected (Settings, Connectors) and that the daily refresh is on (Scheduled).'));
     const b = el('button', 'rh-padopen', 'Refresh now'); b.type = 'button'; b.setAttribute('data-refresh-now', '');
     node.append(msg, b); node.hidden = false;
+  });
+  window.RH.on(document, 'click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-plugin-seen]'); if (!b) return;
+    plugSeenMem = b.getAttribute('data-plugin-seen') || '';
+    try { localStorage.setItem('fp-plugin-seen', plugSeenMem); } catch (err) {}
+    dash.draw('alert');
   });
   // ---- First-open guide
   // The guide covers the part of the page in view, and stays there if the page is scrolled or resized under it.
