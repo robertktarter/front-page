@@ -845,18 +845,22 @@
       const okIn = /^\d{4}-\d{2}-\d{2}$/.test(date) && !!title;
       form.querySelectorAll('#cal-need').forEach((n) => { n.hidden = okIn; });
       if (!okIn) { form.querySelectorAll('#cal-ok,#cal-bad').forEach((n) => { n.hidden = true; }); return; }
+      if (form.__busy) return;
+      form.__busy = true;
       let ok = true;
       try {
         const db = await claude.use('db');
         await db.collection('data/hub/events').add({ date, endDate: '', title: title.slice(0, 200), project: project.slice(0, 60), note: '', addedAt: new Date().toISOString(), addedOnPage: true });
       } catch (e) { ok = false; }
+      form.__busy = false;
       if (ok) form.querySelectorAll('#cal-title').forEach((n) => { n.value = ''; });
       form.querySelectorAll('#cal-ok').forEach((n) => { n.hidden = !ok; });
       form.querySelectorAll('#cal-bad').forEach((n) => { n.hidden = ok; });
     });
   });
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', () => { const was = pageId; route(); if (pageId && pageId !== was) { try { window.scrollTo(0, 0); } catch (e) {} } });
   route();
+  dash.onData(() => { const r = dash.data('library'); document.querySelectorAll('#library').forEach((n) => { n.classList.toggle('rh-lib-empty', r.status === 'ok' && !r.data.length); }); });
 })();
 
 ;

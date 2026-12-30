@@ -1,9 +1,9 @@
 <meta name="dash-one-writer">
 <meta name="dash-form" content="freeform">
-<meta name="front-page-version" content="0.9.3">
+<meta name="front-page-version" content="0.9.4">
 <style>
 #dash-root{--dash-gutter:0}
-.rh{--bg:#f3f3f1;--sheet:#ffffff;--fg:#000;--mut:#4a4a4a;--dim:#767676;--line:#b3b3af;--ff:"Times New Roman",Times,"Liberation Serif",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;color-scheme:light;background:var(--bg);color:var(--fg);font-family:var(--ff);font-size:15px;line-height:1.5;padding:56px clamp(20px,5vw,64px) 72px;display:flex;flex-direction:column;gap:64px;min-height:100vh}
+.rh{--bg:#f3f3f1;--sheet:#ffffff;--fg:#000;--mut:#4a4a4a;--dim:#6b6b6b;--line:#b3b3af;--ff:"Times New Roman",Times,"Liberation Serif",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;color-scheme:light;background:var(--bg);color:var(--fg);font-family:var(--ff);font-size:15px;line-height:1.5;padding:56px clamp(20px,5vw,64px) 72px;display:flex;flex-direction:column;gap:64px;min-height:100vh}
 .rh-head{display:flex;flex-direction:column;gap:14px}
 .rh-kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 .rh-title{font-family:var(--ff);font-weight:700;font-size:clamp(36px,6vw,60px);letter-spacing:-.03em;line-height:1;margin:0}
@@ -547,7 +547,7 @@ a.rh-more{text-decoration:none;color:var(--fg);cursor:pointer}
 .rh-line:hover{background:color-mix(in srgb,var(--fg) 7%,transparent)}
 .rh-line:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .rh-line-block:hover{background:color-mix(in srgb,var(--fg) 4%,transparent)}
-.rh-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;display:flex;gap:14px;align-items:center;background:var(--fg);color:var(--bg);padding:10px 14px;font-family:var(--sans);font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}
+.rh-toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:60;display:flex;gap:14px;align-items:center;background:var(--fg);color:var(--bg);padding:10px 14px;font-family:var(--sans);font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}
 .rh-toast .rh-padopen{font-family:var(--sans);font-size:11px;letter-spacing:.12em;padding:4px 10px;background:var(--bg);color:var(--fg)}
 .rh-alert{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid var(--fg);padding:10px 14px;margin:10px 0 0;font-family:var(--sans);font-size:13px;line-height:1.45}
 .rh-alert-t{margin:0;flex:1 1 320px;min-width:0}
@@ -617,7 +617,8 @@ a.rh-more{text-decoration:none;color:var(--fg);cursor:pointer}
 .rh.rh-dark .rh-pad-box,.rh.rh-dark .rh-cal-in{background:rgba(255,255,255,.05)}.rh.rh-dark .rh-pad-box:focus{background:rgba(255,255,255,.08)}
 .rh.rh-dark .rh-cal-d[data-range]{background:rgba(255,255,255,.08)}.rh.rh-dark .rh-padt:hover,.rh.rh-dark .rh-padt:focus-visible{background:rgba(255,255,255,.12)}
 #projects>.rh-sec-h{display:none}
-#library:has([data-draw="lib-count"][data-empty="1"]){display:none}
+#library.rh-lib-empty{display:none}
+@media (pointer:coarse){.rh-tl-acts .rh-padopen,.rh-tab,.rh-swap,.rh-rank-link{position:relative}.rh-tl-acts .rh-padopen::after,.rh-tab::after,.rh-rank-link::after{content:"";position:absolute;inset:-12px -4px}.rh-swap::after{content:"";position:absolute;inset:-10px -8px}}
 .rh{overflow-wrap:break-word}.rh-pg-what,.rh-tl-txt,.rh-fi-txt,.rh-rec{overflow-wrap:anywhere}
 .rh-tl-btns{display:inline-flex;flex-wrap:wrap;gap:6px 8px;align-items:center;max-width:100%}
 @media (max-width:480px){.rh-tl-btns{gap:6px}.rh-tl-btns .rh-padopen{padding:0 7px}}
@@ -932,7 +933,7 @@ a.rh-more{text-decoration:none;color:var(--fg);cursor:pointer}
         <span class="rh-fail" id="pad-bad" hidden>That wasn’t saved.</span>
       </div>
     </form>
-    <ul class="rh-notes" data-draw="notes" data-source="notes"></ul>
+    <ul class="rh-notes" data-draw="notes" data-source="notes" tabindex="0" aria-label="Saved notes"></ul>
   </dialog>
 </div>
 
@@ -964,7 +965,9 @@ window.RH = (function () {
     }
     return out;
   }
-  function savedPri(now) { return state.pri || (now && Array.isArray(now.priorities) ? now.priorities : []); }
+  // The store hands nested values to the page as JSON text; read them either way.
+  function asList(v) { if (Array.isArray(v)) return v; if (typeof v === 'string' && v.charAt(0) === '[') { try { const a = JSON.parse(v); return Array.isArray(a) ? a : []; } catch (e) { return []; } } return []; }
+  function savedPri(now) { return state.pri || asList(now && now.priorities); }
   function topicList(now) {
     const found = storyTopics(now && now.story);
     const pri = savedPri(now).filter((q) => q && q.name).slice().sort((a, b) => (+a.rank || 999) - (+b.rank || 999));
@@ -1030,10 +1033,10 @@ window.RH = (function () {
   }
   // Lines the person marked Done or Not important: outreach/now.dismissed [{text, kind: 'done'|'skip', at}].
   const dkey = (t) => String(t || '').toLowerCase().replace(/[“”"'’‘]/g, '').replace(/\s+/g, ' ').replace(/^[\s.;,:–—-]+|[\s.;,:–—-]+$/g, '').trim();
-  function dismissedList(now) { return state.dis || (now && Array.isArray(now.dismissed) ? now.dismissed : []); }
+  function dismissedList(now) { return state.dis || asList(now && now.dismissed); }
   function isDismissed(now, text) { const k = dkey(text); if (!k) return false; return dismissedList(now).some((d) => d && dkey(d.text) === k); }
   const fmtFig = (v) => (typeof v === 'number' && isFinite(v) && Math.abs(v) >= 1000) ? v.toLocaleString('en-US', { maximumFractionDigits: 2 }) : String(v);
-  return { parseDay, today, daysUntil, inWords, fmtDay, safeUrl, el, rows, unskel, MON, state, tkey, topicList, ranker, rankBlocks, dkey, dismissedList, isDismissed, fmtFig };
+  return { parseDay, today, daysUntil, inWords, fmtDay, safeUrl, el, rows, unskel, MON, state, tkey, topicList, ranker, rankBlocks, dkey, dismissedList, isDismissed, fmtFig, asList };
 })();
 </script>
 
@@ -1055,7 +1058,7 @@ window.RH = (function () {
     unskel(node, r);
     const full = row && row[leftMode === 'today' ? 'today' : 'detail'] ? String(row[leftMode === 'today' ? 'today' : 'detail']) : '';
     const btn = document.getElementById('more-btn');
-    if (!full) { node.textContent = leftMode === 'today' ? 'Tell me your plans, or type them in the notepad, and they show here.' : '—'; if (btn) btn.hidden = true; document.querySelectorAll('[data-rank-link]').forEach((n) => { n.hidden = true; }); return; }
+    if (!full) { node.textContent = leftMode === 'today' ? 'Tell me your plans, or type them in the notepad, and they show here.' : 'Nothing here yet. The next refresh fills it in.'; if (btn) btn.hidden = true; document.querySelectorAll('[data-rank-link]').forEach((n) => { n.hidden = leftMode === 'today'; }); return; }
     const open = !!node.closest('.rh-open');
     let paras = full.split('\n').map((s) => s.trim()).filter(Boolean).map((s) => {
       const k = s.indexOf('|');
@@ -1308,7 +1311,8 @@ window.RH = (function () {
     if (t.closest('[data-rp-copy]')) {
       ev.preventDefault();
       const ok = () => { const b = t.closest('[data-rp-copy]'); b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1500); };
-      try { navigator.clipboard.writeText('Refresh my Front Page').then(ok, () => {}); } catch (e) {}
+      const selQ = () => { try { const q = document.querySelector('#refresh-pop .rh-rp-q'); const r = document.createRange(); r.selectNodeContents(q); const g = getSelection(); g.removeAllRanges(); g.addRange(r); } catch (e) {} };
+      try { navigator.clipboard.writeText('Refresh my Front Page').then(ok, selQ); } catch (e) { selQ(); }
       return;
     }
     if (t.closest('[data-rp-close]')) { ev.preventDefault(); const p = document.getElementById('refresh-pop'); if (p) p.hidden = true; }
@@ -1430,7 +1434,7 @@ window.RH = (function () {
       document.querySelectorAll('.rh-rank-msg').forEach((n) => { n.textContent = rankMsg; });
     }, 700);
   }
-  function curRemoved() { return (RH.state.pri || (Array.isArray(summaryNow.priorities) ? summaryNow.priorities : [])).filter((q) => q && q.removed).map((q) => String(q.name)); }
+  function curRemoved() { return (RH.state.pri || RH.asList(summaryNow.priorities)).filter((q) => q && q.removed).map((q) => String(q.name)); }
   function commitTopics(list, removed) {
     const keys = {}; list.forEach((x) => { keys[RH.tkey(x.name)] = 1; });
     const rem = removed.filter((n, j, a) => !keys[RH.tkey(n)] && a.findIndex((m) => RH.tkey(m) === RH.tkey(n)) === j);
@@ -2332,18 +2336,22 @@ window.RH = (function () {
       const okIn = /^\d{4}-\d{2}-\d{2}$/.test(date) && !!title;
       form.querySelectorAll('#cal-need').forEach((n) => { n.hidden = okIn; });
       if (!okIn) { form.querySelectorAll('#cal-ok,#cal-bad').forEach((n) => { n.hidden = true; }); return; }
+      if (form.__busy) return;
+      form.__busy = true;
       let ok = true;
       try {
         const db = await claude.use('db');
         await db.collection('data/hub/events').add({ date, endDate: '', title: title.slice(0, 200), project: project.slice(0, 60), note: '', addedAt: new Date().toISOString(), addedOnPage: true });
       } catch (e) { ok = false; }
+      form.__busy = false;
       if (ok) form.querySelectorAll('#cal-title').forEach((n) => { n.value = ''; });
       form.querySelectorAll('#cal-ok').forEach((n) => { n.hidden = !ok; });
       form.querySelectorAll('#cal-bad').forEach((n) => { n.hidden = ok; });
     });
   });
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', () => { const was = pageId; route(); if (pageId && pageId !== was) { try { window.scrollTo(0, 0); } catch (e) {} } });
   route();
+  dash.onData(() => { const r = dash.data('library'); document.querySelectorAll('#library').forEach((n) => { n.classList.toggle('rh-lib-empty', r.status === 'ok' && !r.data.length); }); });
 })();
 </script>
 
@@ -2466,7 +2474,7 @@ window.RH = (function () {
     const { r, list } = filtered();
     unskel(node, r);
     node.textContent = r.status === 'ok' ? list.length + ' of ' + r.data.length + ' items' : '—';
-    node.setAttribute('data-empty', r.status === 'ok' && !r.data.length ? '1' : '');
+
   });
   const redraw = () => { dash.draw('library'); dash.draw('lib-count'); };
   document.querySelectorAll('#lib-search').forEach((n) => n.addEventListener('input', redraw));
@@ -2522,12 +2530,15 @@ window.RH = (function () {
       return kids;
     };
     const text = box ? md(box).replace(/\n{3,}/g, '\n\n').trim() : '';
-    if (!text) return;
+    if (!text || !text.replace(/(^|\n)\s*(?:-|\d+\.)\s*(?=\n|$)/g, '$1').replace(/[*\s]/g, '')) return;
+    if (form.__busy) return;
+    form.__busy = true;
     let ok = true;
     try {
       const db = await claude.use('db');
       await db.collection('data/hub/notes').add({ text: text.slice(0, 4000), at: new Date().toISOString(), filed: '' });
     } catch (e) { ok = false; }
+    form.__busy = false;
     if (ok && box) box.textContent = '';
     show(ok);
   }

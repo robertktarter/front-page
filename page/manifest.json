@@ -1,4 +1,22 @@
 {
-  "page": "0.9.3",
-  "needs_plugin": "0.9.0"
+  "page": "0.9.4",
+  "needs_plugin": "0.9.0",
+  "files": {
+    "index-full.html": {
+      "bytes": 180893,
+      "sha256": "e17c1b383c0ee7585548bb175318c6e11aa6d9312976c8c7577d370feabd2963"
+    },
+    "split/index.html": {
+      "bytes": 64885,
+      "sha256": "9bdedadb158e1f36f328e4318dc9184e1e8b67fff10c5a8fd2c1379f5246e66a"
+    },
+    "split/fp.css": {
+      "bytes": 58567,
+      "sha256": "192d288619a818b35f62ebfbf829dcbbfd4227a8c25696c7f9022d3c9f4ab862"
+    },
+    "split/fp-main.js": {
+      "bytes": 57464,
+      "sha256": "fc4057c115dd289f03560743cb7ed352cfd86c430873b5c799a31f06d14a23d2"
+    }
+  }
 }
