@@ -1,16 +1,17 @@
 {
-  "page": "0.9.5",
+  "page": "0.9.6",
   "needs_plugin": "0.9.0",
   "parts": [
     "index.html",
     "fp.css",
+    "fp-pre.js",
     "fp-main.js",
     "fp-more.js"
   ],
   "files": {
     "index-full.html": {
-      "bytes": 189476,
-      "sha256": "a9da4837cb28192b6155037696a9186ec2dbbf1cc983007061224898787c4c50"
+      "bytes": 195427,
+      "sha256": "c224ef76dbee718ce3f8ce791749c8bac2e77863b7c3ae7457f472e473552ede"
     },
     "split/index.html": {
       "bytes": 64885,
@@ -25,16 +26,20 @@
       "sha256": "fc4057c115dd289f03560743cb7ed352cfd86c430873b5c799a31f06d14a23d2"
     },
     "parts/index.html": {
-      "bytes": 55057,
-      "sha256": "7eb7899119df2e105e86ad86e1fe397f09da15671a931341f439ea04e959fec7"
+      "bytes": 14767,
+      "sha256": "af8e228421afe266d26799192a13ff2f329b90456b89927854359704f45394a3"
     },
     "parts/fp.css": {
-      "bytes": 58711,
-      "sha256": "f7a7e4cdc585a878e291def7edd9f6de37a4c93cc49fa989c114cfead54a3500"
+      "bytes": 58742,
+      "sha256": "23c3c1ad47cec1d1f056d9ebc748eb0122f55c86b13f96dc2b5d5ea2c7e27b54"
+    },
+    "parts/fp-pre.js": {
+      "bytes": 45277,
+      "sha256": "8cf7f20048140c5175fc490e7fe17d37967a37707e3e27ec1daf250a8fba31f0"
     },
     "parts/fp-main.js": {
-      "bytes": 58896,
-      "sha256": "fd03cb573f7824910e7e3ff9129a647b3401e15de46e8e3e1f696582eb9eb256"
+      "bytes": 59798,
+      "sha256": "05c6b1cdc66e803215d287a68a8d9a4f0917c38e04a2b6e4d6033bd0dca0bdb5"
     },
     "parts/fp-more.js": {
       "bytes": 16753,

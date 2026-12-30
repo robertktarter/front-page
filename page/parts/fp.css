@@ -433,6 +433,7 @@
 
 .rh-para{display:block;margin:0 0 .7em;break-inside:avoid-column}
 .rh-para:last-child{margin-bottom:0}
+.rh-para-old{color:var(--dim)}
 .rh-para-l{font-family:var(--sans);font-size:.72em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-right:.7em}
 
 .rh{position:relative}

@@ -1,6 +1,6 @@
 <meta name="dash-one-writer">
 <meta name="dash-form" content="freeform">
-<meta name="front-page-version" content="0.9.5">
+<meta name="front-page-version" content="0.9.6">
 <style>
 #dash-root{--dash-gutter:0}
 .rh{--bg:#f3f3f1;--sheet:#ffffff;--fg:#000;--mut:#4a4a4a;--dim:#6b6b6b;--line:#b3b3af;--ff:"Times New Roman",Times,"Liberation Serif",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;color-scheme:light;background:var(--bg);color:var(--fg);font-family:var(--ff);font-size:15px;line-height:1.5;padding:56px clamp(20px,5vw,64px) 72px;display:flex;flex-direction:column;gap:64px;min-height:100vh}
@@ -436,6 +436,7 @@
 
 .rh-para{display:block;margin:0 0 .7em;break-inside:avoid-column}
 .rh-para:last-child{margin-bottom:0}
+.rh-para-old{color:var(--dim)}
 .rh-para-l{font-family:var(--sans);font-size:.72em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-right:.7em}
 
 .rh{position:relative}
@@ -871,7 +872,7 @@ a.rh-more{text-decoration:none;color:var(--fg);cursor:pointer}
       <ul class="rh-guide-list">
         <li><strong>Today</strong> is your day. <strong>Where things stand</strong> is everything else.</li>
         <li><strong>Make it yours.</strong> Open Topics and rank what matters. The page leads with it.</li>
-        <li><strong>Clear the clutter.</strong> Click any line: Done, or Not important. It disappears, and the page learns.</li>
+        <li><strong>Clear the clutter.</strong> Click a line in Today, Where things stand or on a card’s page: Done, or Not important. It disappears, and the page learns.</li>
         <li><strong>Rearrange.</strong> Swap cards with the arrow. On a card page, Customize lets you move anything and type anywhere.</li>
         <li><strong>Jot it down.</strong> Write in the Notepad. Claude files it.</li>
         <li><strong>Need it now?</strong> Hit Refresh.</li>
@@ -1064,11 +1065,40 @@ window.RH = (function () {
   // Lines the person marked Done or Not important: outreach/now.dismissed [{text, kind: 'done'|'skip', at}].
   const dkey = (t) => String(t || '').toLowerCase().replace(/[“”"'’‘]/g, '').replace(/\s+/g, ' ').replace(/^[\s.;,:–—-]+|[\s.;,:–—-]+$/g, '').trim();
   function dismissedList(now) { return state.dis || asList(now && now.dismissed); }
-  function isDismissed(now, text) { const k = dkey(text); if (!k) return false; return dismissedList(now).some((d) => d && dkey(d.text) === k); }
+  // A "Not important" mark hides its line for good. A "Done" mark hides it until the first refresh on a later day:
+  // after that the refresh decides, so a plan that comes round again (the same dinner next week) shows again.
+  function dayOf(d) { return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  function markHides(now, d) {
+    if (!d) return false;
+    if (d.kind !== 'done') return true;
+    const at = new Date(String(d.at || '')); if (isNaN(at)) return true;
+    const ra = now && now.refreshedAt ? new Date(String(now.refreshedAt)) : null;
+    if (!ra || isNaN(ra)) return true;
+    if (at >= ra) return true;
+    return dayOf(at) === dayOf(new Date());
+  }
+  function isDismissed(now, text) { const k = dkey(text); if (!k) return false; return dismissedList(now).some((d) => d && dkey(d.text) === k && markHides(now, d)); }
+  function isDismissedOn(now, card, title) { const k = dkey(title); if (!k || !card) return false; return dismissedList(now).some((d) => d && d.card === card && dkey(d.title) === k && markHides(now, d)); }
+  // Keep the list short: Done marks older than 45 days have had their refreshes; at most 200 marks in all.
+  function pruneMarks(arr) {
+    const cut = Date.now() - 45 * 864e5;
+    return (arr || []).filter((d) => { if (!d || !d.text) return false; if (d.kind !== 'done') return true; const at = new Date(String(d.at || '')); return isNaN(at) || at.getTime() >= cut; }).slice(-200);
+  }
+  // Split a line into sentences, each one clickable. A full stop after a short form (Dr., Dec., a.m.) or before a small letter is not an end.
+  const ABBR = /(?:^|[\s(])(?:dr|mr|mrs|ms|st|jr|sr|vs|etc|approx|no|inc|co|ltd|dept|apt|ave|blvd|rd|mt|ft|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun|a\.m|p\.m|e\.g|i\.e|u\.s|[a-z])\.\s*$/i;
+  function sentences(text) {
+    const raw = String(text || '').match(/.+?(?:[.!?]+(?=\s|$)|$)\s*/g) || [String(text || '')];
+    const out = [];
+    raw.forEach((part) => {
+      const prev = out.length ? out[out.length - 1] : null;
+      if (prev != null && (ABBR.test(prev) || /^[a-z]/.test(part))) out[out.length - 1] = prev + part; else out.push(part);
+    });
+    return out;
+  }
   const fmtFig = (v) => (typeof v === 'number' && isFinite(v) && Math.abs(v) >= 1000) ? v.toLocaleString('en-US', { maximumFractionDigits: 2 }) : String(v);
   // Listeners on the whole page go through here, so a copy of this code that has been replaced stops acting.
   function on(target, type, fn, opts) { target.addEventListener(type, function (ev) { if (window.RH && window.RH.on !== on) return; return fn.call(this, ev); }, opts); }
-  return { on, parseDay, today, daysUntil, inWords, fmtDay, safeUrl, el, rows, unskel, MON, state, tkey, topicList, ranker, rankBlocks, dkey, dismissedList, isDismissed, fmtFig, asList, wt, sameList, pin, view };
+  return { on, parseDay, today, daysUntil, inWords, fmtDay, safeUrl, el, rows, unskel, MON, state, tkey, topicList, ranker, rankBlocks, dkey, dismissedList, isDismissed, isDismissedOn, pruneMarks, sentences, dayOf, fmtFig, asList, wt, sameList, pin, view };
 })();
 </script>
 
@@ -1096,13 +1126,17 @@ window.RH = (function () {
       const k = s.indexOf('|');
       const label = k > 0 && k < 40 ? s.slice(0, k).trim() : '';
       const text = label ? s.slice(k + 1).trim() : s;
-      return { label, parts: text.match(/.+?(?:[.!?]+(?=\s|$)|$)\s*/g) || [text] };
+      return { label, parts: RH.sentences(text) };
     });
     if (leftMode !== 'today') paras = rankParas(paras, row);
+    const forDay = leftMode === 'today' && row && /^\d{4}-\d{2}-\d{2}$/.test(String(row.todayFor || '')) ? String(row.todayFor) : '';
+    const tdy = new Date(), todayKey = tdy.getFullYear() + '-' + String(tdy.getMonth() + 1).padStart(2, '0') + '-' + String(tdy.getDate()).padStart(2, '0');
+    const oldDay = forDay && forDay !== todayKey ? forDay : '';
     paras = paras.map((p) => ({ label: p.label, parts: p.parts.filter((t) => !RH.isDismissed(row, t)) })).filter((p) => p.parts.length);
     const total = paras.reduce((n, p) => n + p.parts.length, 0);
     const paint = (count) => {
       node.textContent = '';
+      if (oldDay) { const nt = el('span', 'rh-para rh-para-old'); const dd = new Date(oldDay + 'T12:00'); nt.append(el('span', 'rh-para-l', 'Written ' + (isNaN(dd) ? oldDay : dd.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }))), el('span', 'rh-para-t', oldDay < todayKey ? 'Today’s plans fill in at the next refresh.' : 'This was written for a later day.')); node.append(nt); }
       let left = count;
       for (const p of paras) {
         if (left <= 0) break;
@@ -1251,18 +1285,27 @@ window.RH = (function () {
 (function () {
   const { el } = window.RH;
   var summaryNow = {}, rankMsg = '', rankTimer = null;
-  function markLine(elm, text) { elm.classList.add('rh-line', 'rh-line-block'); elm.setAttribute('data-line', String(text)); elm.setAttribute('tabindex', '0'); elm.setAttribute('role', 'button'); }
+  function markLine(elm, text, meta) { elm.classList.add('rh-line', 'rh-line-block'); elm.setAttribute('data-line', String(text)); elm.setAttribute('tabindex', '0'); elm.setAttribute('role', 'button'); if (meta && meta.card) { elm.setAttribute('data-line-card', String(meta.card)); elm.setAttribute('data-line-title', String(meta.title || '')); } }
   // ---- Done / Not important on any line
+  let lineMeta = null;
   let lineText = '', lineTimer = null, lineSaveTimer = null, lineLast = null;
   function nowRow() { const o = dash.data('outreach'); return (o.status === 'ok' && o.data.length ? o.data[0] : null) || {}; }
+  // Under the line when there is room in view; otherwise above it; never off the visible page.
+  function putLineMenu(m, b) {
+    const V = RH.view(), w = m.offsetWidth || 220, h = m.offsetHeight || 110;
+    let top = b.bottom + 6;
+    if (top + h > V.bottom - 64) top = b.top - h - 6;   // 64: Claude's own toolbar floats over the bottom of the page
+    top = Math.max(V.top + 4, Math.min(top, V.bottom - h - 8));
+    RH.pin(m, Math.max(V.left + 8, Math.min(b.left, V.right - w - 8)), top);
+  }
   function openLineMenu(target) {
     lineText = target.getAttribute('data-line') || '';
+    lineMeta = target.getAttribute('data-line-card') ? { card: target.getAttribute('data-line-card'), title: target.getAttribute('data-line-title') || '' } : null;
     const m = document.getElementById('line-menu'); if (!m || !lineText) return;
     m.hidden = false;
     const b = target.getBoundingClientRect ? target.getBoundingClientRect() : { left: 0, bottom: 0 };
-    const w = m.offsetWidth || 220, V = RH.view();
     lineTarget = target;
-    RH.pin(m, Math.max(V.left + 8, Math.min(b.left, V.right - w - 8)), Math.max(V.top, b.bottom + 6));
+    putLineMenu(m, b);
     const first = m.querySelector('button'); if (first) { try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); } }
   }
   let lineTarget = null;
@@ -1270,14 +1313,16 @@ window.RH = (function () {
   function followLineMenu() {
     const m = document.getElementById('line-menu'); if (!m || m.hidden) return;
     if (!lineTarget || !document.contains(lineTarget)) { closeLineMenu(); return; }
-    const b = lineTarget.getBoundingClientRect(), V = RH.view(), w = m.offsetWidth || 220;
+    const b = lineTarget.getBoundingClientRect(), V = RH.view();
     if (b.bottom < V.top || b.top > V.bottom) { closeLineMenu(); return; }
-    RH.pin(m, Math.max(V.left + 8, Math.min(b.left, V.right - w - 8)), Math.max(V.top, b.bottom + 6));
+    putLineMenu(m, b);
   }
   window.RH.on(document, 'scroll', () => { followLineMenu(); placeToast(); }, true);
   function placeToast() {
     const t = document.getElementById('line-toast'); if (!t || t.hidden) return;
     const V = RH.view();
+    // Measure it with the whole width to work in, so a long message wraps the same way wherever it ends up.
+    t.style.maxWidth = Math.max(120, V.width - 16) + 'px'; t.style.left = '0px'; t.style.right = 'auto';
     RH.pin(t, Math.max(V.left + 8, Math.round(V.left + (V.width - t.offsetWidth) / 2)), Math.max(V.top + 8, V.bottom - t.offsetHeight - 76));
   }
   function saveDismissed(arr) {
@@ -1289,7 +1334,7 @@ window.RH = (function () {
       if (!ok) showToast('Couldn’t save that. It shows here until you reload.', false);
     }, 500);
   }
-  function setDismissed(arr) { RH.state.dis = arr.slice(-300); RH.state.disBusy = true; saveDismissed(RH.state.dis); dash.draw('detail'); dash.draw('page'); }
+  function setDismissed(arr) { RH.state.dis = RH.pruneMarks(arr); RH.state.disBusy = true; saveDismissed(RH.state.dis); dash.draw('detail'); dash.draw('page'); dash.draw('projects'); }
   dash.onData(() => {
     const r = dash.data('outreach'); const row = r.status === 'ok' && r.data && r.data[0]; if (!row) return;
     const S = RH.state;
@@ -1308,10 +1353,11 @@ window.RH = (function () {
     if (!lineText) return;
     const list = RH.dismissedList(nowRow()).slice();
     lineLast = { text: lineText, kind, at: new Date().toISOString() };
+    if (lineMeta && lineMeta.card) { lineLast.card = lineMeta.card; if (lineMeta.title) lineLast.title = lineMeta.title.slice(0, 120); }
     list.push(lineLast);
     closeLineMenu();
     setDismissed(list);
-    showToast(kind === 'done' ? 'Marked done.' : 'Marked not important. Front Page will leave out things like it.', true);
+    showToast(kind === 'done' ? 'Marked done. Counts catch up at the next refresh.' : 'Marked not important. Front Page will leave out things like it.', true);
   }
   window.RH.on(document, 'click', (ev) => {
     const t = ev.target && ev.target.closest ? ev.target : null; if (!t) return;
@@ -1346,14 +1392,28 @@ window.RH = (function () {
     p.querySelector('.rh-rp-ask').hidden = !ask;
     p.hidden = false; placePop(p);
   }
+  // One press starts one refresh: a second press while it starts, or within two minutes of a start, starts nothing.
+  let refreshBusy = false, refreshStartedAt = 0;
   async function refreshNow() {
     const row = nowRow();
     const task = String(row.refreshTask || '');
+    if (refreshBusy) return;
+    if (Date.now() - refreshStartedAt < 120000) { refreshPop('A refresh is already running. Your page updates in a few minutes.', false); return; }
     if (/^trig_[A-Za-z0-9]+$/.test(task)) {
+      refreshBusy = true;
+      refreshPop('Starting a refresh…', false);
+      let late = false;
+      const slow = setTimeout(() => { late = true; refreshBusy = false; refreshPop('To refresh now, ask Claude in any chat:', true); }, 20000);
       try {
         const mcp = await claude.use('mcp');
-        if (mcp) { await mcp.callTool('Claude Code Remote', 'fire_trigger', { trigger_id: task }); refreshPop('Refresh started. Your page updates in a few minutes.', false); return; }
+        if (mcp) {
+          await mcp.callTool('Claude Code Remote', 'fire_trigger', { trigger_id: task });
+          clearTimeout(slow); refreshBusy = false; refreshStartedAt = Date.now();
+          refreshPop('Refresh started. Your page updates in a few minutes.', false); return;
+        }
       } catch (e) {}
+      clearTimeout(slow); refreshBusy = false;
+      if (late) return;
     }
     refreshPop('To refresh now, ask Claude in any chat:', true);
   }
@@ -1422,7 +1482,11 @@ window.RH = (function () {
     node.append(msg, b); node.hidden = false;
   });
   // ---- First-open guide
-  function openGuide() { const g = document.getElementById('fp-guide'); if (!g) return; g.hidden = false; try { const V = RH.view(); g.style.boxSizing = 'border-box'; g.style.width = V.width + 'px'; g.style.height = V.height + 'px'; RH.pin(g, V.left, V.top); } catch (e) {} const b = g.querySelector('[data-guide-close]'); if (b) b.focus(); }
+  // The guide covers the part of the page in view, and stays there if the page is scrolled or resized under it.
+  function placeGuide() { const g = document.getElementById('fp-guide'); if (!g || g.hidden) return; try { const V = RH.view(); g.style.boxSizing = 'border-box'; g.style.width = V.width + 'px'; g.style.height = V.height + 'px'; RH.pin(g, V.left, V.top); } catch (e) {} }
+  window.RH.on(document, 'scroll', placeGuide, true);
+  window.RH.on(window, 'resize', placeGuide);
+  function openGuide() { const g = document.getElementById('fp-guide'); if (!g) return; g.hidden = false; placeGuide(); const b = g.querySelector('[data-guide-close]'); if (b) b.focus(); }
   function closeGuide() { const g = document.getElementById('fp-guide'); if (g) g.hidden = true; try { window.localStorage.setItem('fp-guide-seen', '1'); } catch (e) {} }
   window.RH.on(document, 'click', (ev) => {
     const t = ev.target && ev.target.closest ? ev.target : null; if (!t) return;
@@ -1633,6 +1697,7 @@ window.RH = (function () {
     node.replaceChildren();
     if (r.status === 'error') { node.append(el('p', 'rh-fail', 'Cards didn’t load.')); return; }
     if (r.status !== 'ok') { node.textContent = '—'; return; }
+    const o0 = dash.data('outreach'); const nowRow0 = (o0.status === 'ok' && o0.data && o0.data.length ? o0.data[0] : null) || {};
     const sorted = r.data.filter((p) => !p.off).sort((a, b) => (+a.order || 99) - (+b.order || 99));
     const nSlots = Math.max(1, parseInt(node.getAttribute('data-slots'), 10) || 3);
     const list = slotIds(sorted, nSlots).map((id) => sorted.find((p) => p.id === id)).filter(Boolean);
@@ -1673,6 +1738,9 @@ window.RH = (function () {
       if (!Array.isArray(items) || !items.length) {
         items = String(p.bullets || '').split('\n').map((s) => s.trim()).filter(Boolean).map((s) => { const k = s.indexOf('|'); return k < 0 ? { label: s, value: '' } : { label: s.slice(0, k).trim(), value: s.slice(k + 1).trim() }; });
       }
+      // A line marked on this card's own page hides the bullet about the same thing here (matched by its name).
+      const lineOf = (it) => (String((it && it.label) || '') + ' ' + String((it && it.value) || '')).trim();
+      items = items.filter((it) => !RH.isDismissed(nowRow0, lineOf(it)) && !RH.isDismissedOn(nowRow0, p.id, it && it.label));
       if (items.length) {
         const ul = el('ul', 'rh-items');
         for (const it of items.slice(0, 8)) {
@@ -2293,7 +2361,12 @@ window.RH = (function () {
       blocks = parsePage(localPages[p.id] != null ? localPages[p.id] : p.page);
       if (!blocks.length) blocks = autoPage(p);
       if (designing && dzBlocks) blocks = dzBlocks;
+      else if (!designing) {
+        const o2 = dash.data('outreach'); const now2 = (o2.status === 'ok' && o2.data && o2.data.length ? o2.data[0] : null) || {};
+        blocks = blocks.filter((b) => !((b.t === 'item' && RH.isDismissed(now2, b.c || b.a)) || (b.t === 'time' && RH.isDismissed(now2, b.b))));
+      }
     }
+    const canMark = pageId === '~summary' || (pageId[0] !== '~' && !designing);
     const kick = el('p', 'rh-pg-kicker');
     kick.append(el('span', 'rh-pg-kname', p.name || p.id));
     if (p.status) kick.append(el('span', 'rh-pg-kstat', p.status));
@@ -2340,14 +2413,14 @@ window.RH = (function () {
       else if (b.t === 'p') { kind = ''; host.append(ed(el('p', 'rh-pg-p', b.a), 'a', 'Text')); }
       else if (b.t === 'num') { const d = el('div', 'rh-pg-num'); d.append(ed(el('span', 'rh-pg-fig', b.a), 'a', 'Number'), ed(el('span', 'rh-pg-cap', b.b), 'b', 'Label')); into('num', 'div', 'rh-pg-nums').append(d); }
       else if (b.t === 'li') { const li = el('li', 'rh-pg-li'); li.append(ed(el('span', 'rh-item-l', b.a), 'a', 'Label'), ed(el('span', 'rh-pg-liv', b.b), 'b', 'Text')); into('li', 'ul', 'rh-pg-list').append(li); }
-      else if (b.t === 'time') { const li = el('li', 'rh-pg-ti'); li.append(ed(el('span', 'rh-pg-when', b.a), 'a', 'When'), ed(el('span', 'rh-pg-what', b.b), 'b', 'What')); if (pageId === '~summary' && b.b) FPX.markLine(li, b.b); into('time', 'ul', 'rh-pg-time').append(li); }
+      else if (b.t === 'time') { const li = el('li', 'rh-pg-ti'); li.append(ed(el('span', 'rh-pg-when', b.a), 'a', 'When'), ed(el('span', 'rh-pg-what', b.b), 'b', 'What')); if (canMark && b.b) FPX.markLine(li, b.b); into('time', 'ul', 'rh-pg-time').append(li); }
       else if (b.t === 'link') { const u = safeUrl(b.b); if (u) { const a = el('a', 'rh-link', b.a || 'Open'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; into('link', 'div', 'rh-links rh-pg-links').append(a); } }
       else if (b.t === 'item') {
         const box = el('section', 'rh-pg-card');
         box.append(ed(el('h3', 'rh-pg-cname', b.a), 'a', 'Name'));
         if (b.b || typing) box.append(ed(el('p', 'rh-pg-cstat', b.b), 'b', 'Status'));
         if (b.c || typing) box.append(ed(el('p', 'rh-pg-p', b.c), 'c', 'Text'));
-        if (pageId === '~summary') FPX.markLine(box, b.c || b.a);
+        if (canMark) FPX.markLine(box, b.c || b.a, pageId[0] !== '~' ? { card: pageId, title: b.a } : null);
         into('card', 'div', 'rh-pg-cards').append(box);
       }
       else if (b.t === 'card') {

@@ -88,6 +88,7 @@
     node.replaceChildren();
     if (r.status === 'error') { node.append(el('p', 'rh-fail', 'Cards didn’t load.')); return; }
     if (r.status !== 'ok') { node.textContent = '—'; return; }
+    const o0 = dash.data('outreach'); const nowRow0 = (o0.status === 'ok' && o0.data && o0.data.length ? o0.data[0] : null) || {};
     const sorted = r.data.filter((p) => !p.off).sort((a, b) => (+a.order || 99) - (+b.order || 99));
     const nSlots = Math.max(1, parseInt(node.getAttribute('data-slots'), 10) || 3);
     const list = slotIds(sorted, nSlots).map((id) => sorted.find((p) => p.id === id)).filter(Boolean);
@@ -128,6 +129,9 @@
       if (!Array.isArray(items) || !items.length) {
         items = String(p.bullets || '').split('\n').map((s) => s.trim()).filter(Boolean).map((s) => { const k = s.indexOf('|'); return k < 0 ? { label: s, value: '' } : { label: s.slice(0, k).trim(), value: s.slice(k + 1).trim() }; });
       }
+      // A line marked on this card's own page hides the bullet about the same thing here (matched by its name).
+      const lineOf = (it) => (String((it && it.label) || '') + ' ' + String((it && it.value) || '')).trim();
+      items = items.filter((it) => !RH.isDismissed(nowRow0, lineOf(it)) && !RH.isDismissedOn(nowRow0, p.id, it && it.label));
       if (items.length) {
         const ul = el('ul', 'rh-items');
         for (const it of items.slice(0, 8)) {
@@ -748,7 +752,12 @@
       blocks = parsePage(localPages[p.id] != null ? localPages[p.id] : p.page);
       if (!blocks.length) blocks = autoPage(p);
       if (designing && dzBlocks) blocks = dzBlocks;
+      else if (!designing) {
+        const o2 = dash.data('outreach'); const now2 = (o2.status === 'ok' && o2.data && o2.data.length ? o2.data[0] : null) || {};
+        blocks = blocks.filter((b) => !((b.t === 'item' && RH.isDismissed(now2, b.c || b.a)) || (b.t === 'time' && RH.isDismissed(now2, b.b))));
+      }
     }
+    const canMark = pageId === '~summary' || (pageId[0] !== '~' && !designing);
     const kick = el('p', 'rh-pg-kicker');
     kick.append(el('span', 'rh-pg-kname', p.name || p.id));
     if (p.status) kick.append(el('span', 'rh-pg-kstat', p.status));
@@ -795,14 +804,14 @@
       else if (b.t === 'p') { kind = ''; host.append(ed(el('p', 'rh-pg-p', b.a), 'a', 'Text')); }
       else if (b.t === 'num') { const d = el('div', 'rh-pg-num'); d.append(ed(el('span', 'rh-pg-fig', b.a), 'a', 'Number'), ed(el('span', 'rh-pg-cap', b.b), 'b', 'Label')); into('num', 'div', 'rh-pg-nums').append(d); }
       else if (b.t === 'li') { const li = el('li', 'rh-pg-li'); li.append(ed(el('span', 'rh-item-l', b.a), 'a', 'Label'), ed(el('span', 'rh-pg-liv', b.b), 'b', 'Text')); into('li', 'ul', 'rh-pg-list').append(li); }
-      else if (b.t === 'time') { const li = el('li', 'rh-pg-ti'); li.append(ed(el('span', 'rh-pg-when', b.a), 'a', 'When'), ed(el('span', 'rh-pg-what', b.b), 'b', 'What')); if (pageId === '~summary' && b.b) FPX.markLine(li, b.b); into('time', 'ul', 'rh-pg-time').append(li); }
+      else if (b.t === 'time') { const li = el('li', 'rh-pg-ti'); li.append(ed(el('span', 'rh-pg-when', b.a), 'a', 'When'), ed(el('span', 'rh-pg-what', b.b), 'b', 'What')); if (canMark && b.b) FPX.markLine(li, b.b); into('time', 'ul', 'rh-pg-time').append(li); }
       else if (b.t === 'link') { const u = safeUrl(b.b); if (u) { const a = el('a', 'rh-link', b.a || 'Open'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; into('link', 'div', 'rh-links rh-pg-links').append(a); } }
       else if (b.t === 'item') {
         const box = el('section', 'rh-pg-card');
         box.append(ed(el('h3', 'rh-pg-cname', b.a), 'a', 'Name'));
         if (b.b || typing) box.append(ed(el('p', 'rh-pg-cstat', b.b), 'b', 'Status'));
         if (b.c || typing) box.append(ed(el('p', 'rh-pg-p', b.c), 'c', 'Text'));
-        if (pageId === '~summary') FPX.markLine(box, b.c || b.a);
+        if (canMark) FPX.markLine(box, b.c || b.a, pageId[0] !== '~' ? { card: pageId, title: b.a } : null);
         into('card', 'div', 'rh-pg-cards').append(box);
       }
       else if (b.t === 'card') {
