@@ -559,11 +559,15 @@ a.rh-more{text-decoration:none;color:var(--fg);cursor:pointer}
 .rh-rp-x{position:absolute;top:4px;right:6px;background:none;border:0;font-size:20px;line-height:1;color:var(--fg);cursor:pointer;padding:4px}
 .rh-guide{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 .rh-guide[hidden]{display:none}
-.rh-guide-card{background:var(--bg);color:var(--fg);border:1px solid var(--fg);max-width:560px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:24px 26px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.rh-guide-h{font-family:var(--ff);font-size:30px;line-height:1.1;margin:0 0 6px}
-.rh-guide-lead{font-size:16px;margin:0 0 14px;color:var(--mut)}
-.rh-guide-list{margin:0 0 14px;padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:15.5px;line-height:1.45}
-.rh-guide-priv{font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--mut);border-top:1px solid var(--line);padding-top:12px;margin:0 0 16px}
+.rh-guide-card{background:var(--bg);color:var(--fg);border:1px solid var(--fg);max-width:500px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:28px 30px 24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.rh-guide-k{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.rh-guide-h{font-family:var(--ff);font-size:32px;line-height:1.05;margin:0 0 10px}
+.rh-guide-lead{font-size:16px;line-height:1.45;margin:0 0 18px;color:var(--fg)}
+.rh-guide-list{list-style:none;margin:0 0 16px;padding:0;border-top:2px solid var(--fg)}
+.rh-guide-list li{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+.rh-guide-list li b{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.rh-guide-priv{font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--mut);margin:0 0 18px}
+@media (max-width:480px){.rh .rh-guide-card{padding:22px 18px 18px}.rh .rh-guide-h{font-size:26px}.rh .rh-guide-list li{grid-template-columns:84px 1fr;gap:10px;font-size:14.5px}}
 .rh-typable{cursor:text;outline:1px dashed transparent;outline-offset:2px;border-radius:2px}
 .rh-cv-design .rh-typable:hover{outline-color:var(--line)}
 .rh-typable:focus{outline:2px solid var(--fg);background:var(--sheet)}

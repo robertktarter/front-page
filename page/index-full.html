@@ -1,6 +1,6 @@
 <meta name="dash-one-writer">
 <meta name="dash-form" content="freeform">
-<meta name="front-page-version" content="0.9.8">
+<meta name="front-page-version" content="0.9.9">
 <style>
 #dash-root{--dash-gutter:0}
 .rh{--bg:#f3f3f1;--sheet:#ffffff;--fg:#000;--mut:#4a4a4a;--dim:#6b6b6b;--line:#b3b3af;--ff:"Times New Roman",Times,"Liberation Serif",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;color-scheme:light;background:var(--bg);color:var(--fg);font-family:var(--ff);font-size:15px;line-height:1.5;padding:56px clamp(20px,5vw,64px) 72px;display:flex;flex-direction:column;gap:64px;min-height:100vh}
@@ -562,11 +562,15 @@ a.rh-more{text-decoration:none;color:var(--fg);cursor:pointer}
 .rh-rp-x{position:absolute;top:4px;right:6px;background:none;border:0;font-size:20px;line-height:1;color:var(--fg);cursor:pointer;padding:4px}
 .rh-guide{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 .rh-guide[hidden]{display:none}
-.rh-guide-card{background:var(--bg);color:var(--fg);border:1px solid var(--fg);max-width:560px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:24px 26px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.rh-guide-h{font-family:var(--ff);font-size:30px;line-height:1.1;margin:0 0 6px}
-.rh-guide-lead{font-size:16px;margin:0 0 14px;color:var(--mut)}
-.rh-guide-list{margin:0 0 14px;padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:15.5px;line-height:1.45}
-.rh-guide-priv{font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--mut);border-top:1px solid var(--line);padding-top:12px;margin:0 0 16px}
+.rh-guide-card{background:var(--bg);color:var(--fg);border:1px solid var(--fg);max-width:500px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:28px 30px 24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.rh-guide-k{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.rh-guide-h{font-family:var(--ff);font-size:32px;line-height:1.05;margin:0 0 10px}
+.rh-guide-lead{font-size:16px;line-height:1.45;margin:0 0 18px;color:var(--fg)}
+.rh-guide-list{list-style:none;margin:0 0 16px;padding:0;border-top:2px solid var(--fg)}
+.rh-guide-list li{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+.rh-guide-list li b{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.rh-guide-priv{font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--mut);margin:0 0 18px}
+@media (max-width:480px){.rh .rh-guide-card{padding:22px 18px 18px}.rh .rh-guide-h{font-size:26px}.rh .rh-guide-list li{grid-template-columns:84px 1fr;gap:10px;font-size:14.5px}}
 .rh-typable{cursor:text;outline:1px dashed transparent;outline-offset:2px;border-radius:2px}
 .rh-cv-design .rh-typable:hover{outline-color:var(--line)}
 .rh-typable:focus{outline:2px solid var(--fg);background:var(--sheet)}
@@ -868,18 +872,18 @@ a.rh-more{text-decoration:none;color:var(--fg);cursor:pointer}
     <div class="rh-menu" id="swap-menu" data-draw="swapmenu" data-source="projects" role="menu" aria-label="Choose a card for this slot" hidden></div>
     <p class="rh-note rh-swapfail" id="swap-fail" role="status" hidden>Couldn’t save that swap. It shows here until you reload.</p>
     <div class="rh-guide" id="fp-guide" role="dialog" aria-modal="true" aria-labelledby="fp-guide-h" hidden><div class="rh-guide-card">
-      <h2 class="rh-guide-h" id="fp-guide-h">Welcome to your Front Page</h2>
+      <p class="rh-guide-k">Welcome</p>
+      <h2 class="rh-guide-h" id="fp-guide-h">Your Front Page</h2>
       <p class="rh-guide-lead">Everything you’re juggling, on one page. Claude rewrites it every day from your email, calendar and notes.</p>
       <ul class="rh-guide-list">
-        <li><strong>Today</strong> is your day. <strong>Where things stand</strong> is everything else.</li>
-        <li><strong>Make it yours.</strong> Open Topics and rank what matters. The page leads with it.</li>
-        <li><strong>Clear the clutter.</strong> Click a line in Today, Where things stand or on a card’s page: Done, or Not important. It disappears, and the page learns.</li>
-        <li><strong>Rearrange.</strong> Swap cards with the arrow. On a card page, Customize lets you move anything and type anywhere.</li>
-        <li><strong>Jot it down.</strong> Write in the Notepad. Claude files it.</li>
-        <li><strong>Need it now?</strong> Hit Refresh.</li>
-        <li><strong>Just ask.</strong> Tell Claude what to change, in any chat: “Add a card for my move.”</li>
+        <li><b>Today</b><span>Your day. Where things stand is everything else.</span></li>
+        <li><b>Rank</b><span>Open Topics. Put what matters first.</span></li>
+        <li><b>Clear</b><span>Click a line. Mark it Done or Not important.</span></li>
+        <li><b>Customize</b><span>Open a card. Move anything, type anywhere.</span></li>
+        <li><b>Notepad</b><span>Jot it down. Claude files it.</span></li>
+        <li><b>Ask</b><span>Tell Claude what to change, in any chat.</span></li>
       </ul>
-      <p class="rh-guide-priv"><strong>Private by design.</strong> Front Page reads your email and calendar but never sends, deletes or changes a thing. Your page lives in your Claude account, and only you can see it.</p>
+      <p class="rh-guide-priv">Private. Front Page reads your email and calendar. It never sends, deletes or changes anything.</p>
       <button class="rh-pad-btn" type="button" data-guide-close>Got it</button>
     </div></div>
   </section>
