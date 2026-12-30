@@ -1,7 +1,7 @@
 {
   "page": "0.9.8",
   "needs_plugin": "0.9.0",
-  "plugin_latest": "0.10.8",
+  "plugin_latest": "0.10.9",
   "parts": [
     "index.html",
     "fp.css",
