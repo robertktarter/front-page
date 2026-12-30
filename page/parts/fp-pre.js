@@ -437,7 +437,7 @@ window.RH = (function () {
   });
   window.RH.on(document, 'keydown', (ev) => {
     const t = ev.target;
-    if (ev.key === 'Escape') { closeLineMenu(); return; }
+    if (ev.key === 'Escape') { const m0 = document.getElementById('line-menu'); const back = m0 && !m0.hidden && m0.contains(document.activeElement) ? lineTarget : null; closeLineMenu(); if (back && document.contains(back)) { try { back.focus({ preventScroll: true }); } catch (e) {} } return; }
     if ((ev.key === 'Enter' || ev.key === ' ') && t && t.getAttribute && t.getAttribute('data-line') != null && t.getAttribute('role') === 'button') { ev.preventDefault(); openLineMenu(t); }
   });
   // ---- Refresh now

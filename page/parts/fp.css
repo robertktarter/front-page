@@ -761,4 +761,5 @@ a.rh-more{text-decoration:none;color:var(--fg);cursor:pointer}
   .rh .rh-tl-acts{gap:6px}
   .rh .rh-tl-wshort{font-weight:600;color:var(--mut)}
 }
+@media (max-width:350px){.rh .rh-tl-wshort{display:none}}
 
