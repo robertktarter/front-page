@@ -1,6 +1,6 @@
 <meta name="dash-one-writer">
 <meta name="dash-form" content="freeform">
-<meta name="front-page-version" content="0.9.2">
+<meta name="front-page-version" content="0.9.3">
 <style>
 #dash-root{--dash-gutter:0}
 .rh{--bg:#f3f3f1;--sheet:#ffffff;--fg:#000;--mut:#4a4a4a;--dim:#767676;--line:#b3b3af;--ff:"Times New Roman",Times,"Liberation Serif",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;color-scheme:light;background:var(--bg);color:var(--fg);font-family:var(--ff);font-size:15px;line-height:1.5;padding:56px clamp(20px,5vw,64px) 72px;display:flex;flex-direction:column;gap:64px;min-height:100vh}
@@ -522,7 +522,7 @@ a.rh-more{text-decoration:none;color:var(--fg);cursor:pointer}
 .rh-cal-grow{flex:1 1 260px}
 .rh-cal-in{font-family:var(--ff);font-size:16px;padding:8px 10px;border:1px solid var(--fg);border-radius:0;background:rgba(255,255,255,.35);color:var(--fg);min-width:0}
 @media (max-width:720px){.rh-cal-months{grid-template-columns:1fr}}
-.rh-dialog{position:absolute;margin:0!important;left:auto;right:auto;top:48px;z-index:30;width:380px;height:300px;min-width:240px;min-height:170px;max-width:94vw;max-height:none;border:0;padding:8px 14px 12px;background:var(--sheet);color:var(--fg);box-shadow:0 10px 36px rgba(0,0,0,.3);resize:both;overflow:auto;font-family:var(--ff)}
+.rh-dialog{position:absolute;margin:0!important;left:auto;right:auto;top:48px;z-index:30;box-sizing:border-box;width:380px;height:300px;min-width:240px;min-height:170px;max-width:94vw;max-height:none;border:0;padding:8px 14px 12px;background:var(--sheet);color:var(--fg);box-shadow:0 10px 36px rgba(0,0,0,.3);resize:both;overflow:auto;font-family:var(--ff)}
 .rh-dialog[open]{display:flex;flex-direction:column;gap:6px}
 .rh-padbar{display:flex;align-items:center;gap:8px;cursor:move;user-select:none;-webkit-user-select:none;touch-action:none}
 .rh-padname{font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
@@ -612,7 +612,13 @@ a.rh-more{text-decoration:none;color:var(--fg);cursor:pointer}
 .rh-cal-months{border-top:0;padding-top:20px}
 .rh-pg-nums+.rh-tl-bar{border-top:0;margin-top:4px}
 @media (max-width:820px){.rh-pg-secs,.rh-2col{columns:1}.rh-tl-rows .rh-pg-ti{grid-template-columns:1fr;gap:2px}}
-.rh.rh-dark{--bg:#dcdcdc;--sheet:#ececec;--dim:#737373;--line:#9c9c9c}
+.rh.rh-dark{--bg:#161616;--sheet:#202020;--fg:#ecebe7;--mut:#bdbcb7;--dim:#8f8e89;--line:#4b4a47;color-scheme:dark}
+.rh.rh-dark .rh-detail,.rh.rh-dark .rh-card-sum,.rh.rh-dark .rh-grid:not(.rh-all) .rh-card-sum{color:var(--fg)}
+.rh.rh-dark .rh-pad-box,.rh.rh-dark .rh-cal-in{background:rgba(255,255,255,.05)}.rh.rh-dark .rh-pad-box:focus{background:rgba(255,255,255,.08)}
+.rh.rh-dark .rh-cal-d[data-range]{background:rgba(255,255,255,.08)}.rh.rh-dark .rh-padt:hover,.rh.rh-dark .rh-padt:focus-visible{background:rgba(255,255,255,.12)}
+#projects>.rh-sec-h{display:none}
+#library:has([data-draw="lib-count"][data-empty="1"]){display:none}
+.rh{overflow-wrap:break-word}.rh-pg-what,.rh-tl-txt,.rh-fi-txt,.rh-rec{overflow-wrap:anywhere}
 .rh-tl-btns{display:inline-flex;flex-wrap:wrap;gap:6px 8px;align-items:center;max-width:100%}
 @media (max-width:480px){.rh-tl-btns{gap:6px}.rh-tl-btns .rh-padopen{padding:0 7px}}
 .rh-pagebar{display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -760,7 +766,7 @@ a.rh-more{text-decoration:none;color:var(--fg);cursor:pointer}
 
 <div class="rh">
   <header class="rh-head" id="top">
-    <div class="rh-topline" id="topline"><span data-draw="tl-date">—</span><span data-draw="tl-time">—</span><span class="rh-tl-place" data-draw="tl-place" data-source="outreach"></span><span data-draw="tl-weather" data-source="outreach">—</span><span class="rh-tl-short" aria-hidden="true"><span class="rh-tl-dshort"></span><span class="rh-tl-wshort"></span></span><span class="rh-tl-acts"><button class="rh-padopen rh-tl-pad" type="button" data-pad-open>Notepad</button><button class="rh-padopen rh-tl-menu" type="button" aria-expanded="false" aria-label="Menu">Menu</button></span><span class="rh-tl-btns" role="menu"><button class="rh-padopen" type="button" role="menuitem" data-refresh-now>Refresh</button><button class="rh-padopen rh-modebtn rh-mgrp" type="button" role="menuitem" id="mode-btn" aria-pressed="false" aria-label="Switch between light and dark"><span id="mode-to-dark">Dark mode</span><span id="mode-to-light" hidden>Light mode</span></button><button class="rh-padopen rh-mgrp" type="button" role="menuitem" data-guide-open>Guide</button><button class="rh-padopen" type="button" role="menuitem" data-fb-open>Feedback</button></span></div>
+    <div class="rh-topline" id="topline"><span data-draw="tl-date">—</span><span data-draw="tl-time">—</span><span class="rh-tl-place" data-draw="tl-place" data-source="outreach"></span><span data-draw="tl-weather" data-source="outreach">—</span><span class="rh-tl-short" aria-hidden="true"><span class="rh-tl-dshort" data-draw="tl-dshort"></span><span class="rh-tl-wshort" data-draw="tl-wshort" data-source="outreach"></span></span><span class="rh-tl-acts"><button class="rh-padopen rh-tl-pad" type="button" data-pad-open>Notepad</button><button class="rh-padopen rh-tl-menu" type="button" aria-expanded="false" aria-label="Menu">Menu</button></span><span class="rh-tl-btns" role="menu"><button class="rh-padopen" type="button" role="menuitem" data-refresh-now>Refresh</button><button class="rh-padopen rh-modebtn rh-mgrp" type="button" role="menuitem" id="mode-btn" aria-pressed="false" aria-label="Switch between light and dark"><span id="mode-to-dark">Dark mode</span><span id="mode-to-light" hidden>Light mode</span></button><button class="rh-padopen rh-mgrp" type="button" role="menuitem" data-guide-open>Guide</button><button class="rh-padopen" type="button" role="menuitem" data-fb-open>Feedback</button></span></div>
     <div class="rh-alert" data-draw="alert" data-source="outreach" role="status" hidden></div>
     <div class="rh-rpop" id="refresh-pop" role="status" hidden><p class="rh-rp-t"></p><p class="rh-rp-ask" hidden><span class="rh-rp-q">“Refresh my Front Page”</span><button class="rh-padopen" type="button" data-rp-copy>Copy</button><a class="rh-link" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></p><button class="rh-rp-x" type="button" data-rp-close aria-label="Close">×</button></div><div class="rh-rpop" id="fb-pop" role="dialog" aria-label="Feedback" hidden><p class="rh-rp-t"><strong>Feedback</strong><br>Something broken, confusing or missing? Tell me. I read every message.</p><p class="rh-rp-ask"><span class="rh-rp-q" data-fb-addr>frontpage.feedback@gmail.com</span><button class="rh-padopen" type="button" data-fb-copy>Copy</button></p><p class="rh-rp-t">Or ask Claude in any chat: “Send feedback about Front Page.” It writes the email for you to send. <a class="rh-link" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></p><button class="rh-rp-x" type="button" data-fb-close aria-label="Close">×</button></div>
     <div class="rh-front">
@@ -840,7 +846,8 @@ a.rh-more{text-decoration:none;color:var(--fg);cursor:pointer}
         <label class="rh-cal-lab">For<input class="rh-cal-in" id="cal-proj" type="text" maxlength="60" placeholder="Project or area"></label>
         <button class="rh-pad-btn" type="submit">Add</button>
       </div>
-      <p class="rh-note" id="cal-ok" hidden>Added. It shows up at the next refresh of the page.</p>
+      <p class="rh-note" id="cal-ok" hidden>Added to the calendar.</p>
+      <p class="rh-fail" id="cal-need" hidden>Pick a date and say what it is.</p>
       <p class="rh-fail" id="cal-bad" hidden>That wasn’t saved.</p>
     </form>
   </main>
@@ -889,7 +896,7 @@ a.rh-more{text-decoration:none;color:var(--fg);cursor:pointer}
       <span class="rh-note dash-skeleton" data-draw="lib-count">—</span>
     </div>
     <div class="rh-tools">
-      <input class="rh-search" id="lib-search" type="search" placeholder="Search docs, demos and trackers" aria-label="Search the library">
+      <input class="rh-search" id="lib-search" type="search" placeholder="Search your saved links" aria-label="Search the library">
       <select class="dash-select" id="lib-project" data-draw="lib-project" aria-label="Project" data-source="library"></select>
       <select class="dash-select" id="lib-kind" data-draw="lib-kind" aria-label="Kind" data-source="library"></select>
     </div>
@@ -1025,7 +1032,8 @@ window.RH = (function () {
   const dkey = (t) => String(t || '').toLowerCase().replace(/[“”"'’‘]/g, '').replace(/\s+/g, ' ').replace(/^[\s.;,:–—-]+|[\s.;,:–—-]+$/g, '').trim();
   function dismissedList(now) { return state.dis || (now && Array.isArray(now.dismissed) ? now.dismissed : []); }
   function isDismissed(now, text) { const k = dkey(text); if (!k) return false; return dismissedList(now).some((d) => d && dkey(d.text) === k); }
-  return { parseDay, today, daysUntil, inWords, fmtDay, safeUrl, el, rows, unskel, MON, state, tkey, topicList, ranker, rankBlocks, dkey, dismissedList, isDismissed };
+  const fmtFig = (v) => (typeof v === 'number' && isFinite(v) && Math.abs(v) >= 1000) ? v.toLocaleString('en-US', { maximumFractionDigits: 2 }) : String(v);
+  return { parseDay, today, daysUntil, inWords, fmtDay, safeUrl, el, rows, unskel, MON, state, tkey, topicList, ranker, rankBlocks, dkey, dismissedList, isDismissed, fmtFig };
 })();
 </script>
 
@@ -1130,11 +1138,18 @@ window.RH = (function () {
     const v = row && row.place ? String(row.place) : '';
     node.textContent = v;
   });
+  const wNum = (v) => (v === null || v === undefined || v === '' || !isFinite(+v)) ? null : Math.round(+v);
+  const wShort = (row) => { const t = row ? wNum(row.tempF) : null; if (t == null) return ''; const sky = String(row.sky || '').trim().toLowerCase(); return t + '°F' + (sky ? ', ' + sky : ''); };
   dash.draw('tl-weather', (node) => {
-    const { r, row } = one('outreach');
-    if (!row || row.tempF == null) { node.textContent = '—'; return; }
-    node.textContent = Math.round(+row.tempF) + '°F, ' + String(row.sky || '').toLowerCase() + ' · High ' + Math.round(+row.highF) + '° Low ' + Math.round(+row.lowF) + '°' + (row.weatherAt ? ' (as of ' + row.weatherAt + ')' : '');
+    const { row } = one('outreach');
+    const head = wShort(row);
+    if (!head) { node.textContent = '—'; return; }
+    const hi = wNum(row.highF), lo = wNum(row.lowF);
+    const hl = (hi != null ? 'High ' + hi + '°' : '') + (hi != null && lo != null ? ' ' : '') + (lo != null ? 'Low ' + lo + '°' : '');
+    node.textContent = head + (hl ? ' · ' + hl : '') + (row.weatherAt ? ' (as of ' + row.weatherAt + ')' : '');
   });
+  dash.draw('tl-dshort', (node) => { node.textContent = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); });
+  dash.draw('tl-wshort', (node) => { const { row } = one('outreach'); node.textContent = wShort(row); });
   field('written', 'writtenAt');
   let leftMode = 'today';
   dash.draw('lede', (node) => {
@@ -1301,20 +1316,23 @@ window.RH = (function () {
   // ---- Phone top line: short date and weather, buttons behind Menu
   (function(){
     const tl=document.getElementById('topline'); if(!tl) return;
-    const dEl=tl.querySelector('[data-draw="tl-date"]'), wEl=tl.querySelector('[data-draw="tl-weather"]');
-    const ds=tl.querySelector('.rh-tl-dshort'), ws=tl.querySelector('.rh-tl-wshort'), mb=tl.querySelector('.rh-tl-menu');
-    const sync=()=>{
-      const d=(dEl&&dEl.textContent||'').trim(); const m=d.match(/^([A-Za-z]{3})[A-Za-z]*,?\s+([A-Za-z]{3})[A-Za-z]*\s+(\d{1,2})/);
-      ds.textContent = m ? (m[1]+', '+m[2]+' '+m[3]) : d;
-      const w=(wEl&&wEl.textContent||'').trim(); ws.textContent = w && w!=='\u2014' ? w.split(/\s+\u00b7\s+/)[0] : '';
-    };
-    sync(); const mo=new MutationObserver(sync); [dEl,wEl].forEach(e=>e&&mo.observe(e,{childList:true,characterData:true,subtree:true}));
+    const mb=tl.querySelector('.rh-tl-menu'); if(!mb) return;
     const close=()=>{tl.classList.remove('rh-menu-open'); mb.setAttribute('aria-expanded','false');};
-    mb.addEventListener('click',(ev)=>{ev.stopPropagation(); const o=!tl.classList.contains('rh-menu-open'); tl.classList.toggle('rh-menu-open',o); mb.setAttribute('aria-expanded',String(o));});
+    const pops=()=>document.querySelectorAll('#refresh-pop,#fb-pop').forEach(p=>{p.hidden=true;});
+    mb.addEventListener('click',(ev)=>{ev.stopPropagation(); const o=!tl.classList.contains('rh-menu-open'); if(o) pops(); tl.classList.toggle('rh-menu-open',o); mb.setAttribute('aria-expanded',String(o));});
     tl.querySelector('.rh-tl-btns').addEventListener('click',()=>setTimeout(close,0));
     const pb=tl.querySelector('.rh-tl-pad'); if(pb) pb.addEventListener('click',()=>setTimeout(close,0));
     document.addEventListener('click',(ev)=>{ if(!tl.contains(ev.target)) close(); });
-    document.addEventListener('keydown',(ev)=>{ if(ev.key==='Escape') close(); });
+    document.addEventListener('keydown',(ev)=>{ if(ev.key!=='Escape') return; const was=tl.classList.contains('rh-menu-open'); const inMenu=tl.querySelector('.rh-tl-btns').contains(document.activeElement); close(); pops(); if(was&&inMenu&&mb.focus) mb.focus(); });
+    // One popover at a time; clicking elsewhere closes it
+    document.addEventListener('click',(ev)=>{
+      const t=ev.target&&ev.target.closest?ev.target:null; if(!t) return;
+      const rf=document.getElementById('refresh-pop'), fb=document.getElementById('fb-pop');
+      if(t.closest('[data-refresh-now]')){ if(fb) fb.hidden=true; return; }
+      if(t.closest('[data-fb-open]')){ if(rf) rf.hidden=true; return; }
+      if(t.closest('#refresh-pop,#fb-pop')) return;
+      pops();
+    },true);
   })();
   // ---- Feedback
   document.addEventListener('click', (ev) => {
@@ -1555,7 +1573,7 @@ window.RH = (function () {
     const r = dash.data('projects');
     unskel(node, r);
     node.replaceChildren();
-    if (r.status === 'error') { node.append(el('p', 'rh-fail', 'Projects didn’t load.')); return; }
+    if (r.status === 'error') { node.append(el('p', 'rh-fail', 'Cards didn’t load.')); return; }
     if (r.status !== 'ok') { node.textContent = '—'; return; }
     const sorted = r.data.filter((p) => !p.off).sort((a, b) => (+a.order || 99) - (+b.order || 99));
     const nSlots = Math.max(1, parseInt(node.getAttribute('data-slots'), 10) || 3);
@@ -1588,7 +1606,7 @@ window.RH = (function () {
         const nb = el('div', 'rh-card-num');
         nb.id = 'num-' + p.id;
         if (byHand) nb.setAttribute('data-by-hand', '');
-        nb.append(el('span', 'rh-card-fig', String(figure)), el('span', 'rh-card-cap', (p.numLabel || '') + (byHand ? ' · by hand' : '')));
+        nb.append(el('span', 'rh-card-fig', window.RH.fmtFig(figure)), el('span', 'rh-card-cap', (p.numLabel || '') + (byHand ? ' · by hand' : '')));
         top.append(nb);
       }
       card.append(top);
@@ -2035,7 +2053,7 @@ window.RH = (function () {
     const nums = [];
     const byHand = p.numManual != null && p.numManual !== '';
     const figure = byHand ? p.numManual : p.num;
-    if (figure != null && figure !== '') nums.push([String(figure), String(p.numLabel || '') + (byHand ? ' · set by hand' : '')]);
+    if (figure != null && figure !== '') nums.push([window.RH.fmtFig(figure), String(p.numLabel || '') + (byHand ? ' · set by hand' : '')]);
     for (const [, v] of lines) {
       const m = /^(\$?\d[\d,.]*)\s+([^,;]+)/.exec(v);
       if (m && nums.length < 4 && !nums.some((n) => n[0] === m[1] && n[1].indexOf(m[2].trim()) >= 0) && !(nums[0] && nums[0][0] === m[1])) nums.push([m[1], m[2].trim()]);
@@ -2311,7 +2329,9 @@ window.RH = (function () {
       ev.preventDefault();
       const g = (id) => { const n = form.querySelector(id); return n ? String(n.value || '').trim() : ''; };
       const date = g('#cal-date'), title = g('#cal-title'), project = g('#cal-proj');
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !title) return;
+      const okIn = /^\d{4}-\d{2}-\d{2}$/.test(date) && !!title;
+      form.querySelectorAll('#cal-need').forEach((n) => { n.hidden = okIn; });
+      if (!okIn) { form.querySelectorAll('#cal-ok,#cal-bad').forEach((n) => { n.hidden = true; }); return; }
       let ok = true;
       try {
         const db = await claude.use('db');
@@ -2446,6 +2466,7 @@ window.RH = (function () {
     const { r, list } = filtered();
     unskel(node, r);
     node.textContent = r.status === 'ok' ? list.length + ' of ' + r.data.length + ' items' : '—';
+    node.setAttribute('data-empty', r.status === 'ok' && !r.data.length ? '1' : '');
   });
   const redraw = () => { dash.draw('library'); dash.draw('lib-count'); };
   document.querySelectorAll('#lib-search').forEach((n) => n.addEventListener('input', redraw));
@@ -2492,7 +2513,7 @@ window.RH = (function () {
     const md = (n) => {
       if (n.nodeType === 3) return n.nodeValue || '';
       if (n.nodeType !== 1) return '';
-      const tag = n.tagName, kids = Array.prototype.map.call(n.childNodes, md).join('');
+      const tag = n.tagName, kids = Array.prototype.reduce.call(n.childNodes, (acc, c) => { const t = md(c); if (c.nodeType === 1 && /^(DIV|P|UL|OL)$/.test(c.tagName) && acc && acc.slice(-1) !== '\n') acc += '\n'; return acc + t; }, '');
       if (tag === 'BR') return '\n';
       if (tag === 'B' || tag === 'STRONG') return kids.trim() ? '**' + kids + '**' : kids;
       if (tag === 'I' || tag === 'EM') return kids.trim() ? '*' + kids + '*' : kids;
@@ -2544,6 +2565,7 @@ window.RH = (function () {
       d.style.top = Math.max(0, Math.round(br.bottom - pr.top + 10)) + 'px';
       d.style.left = Math.max(0, Math.round(br.right - pr.left - (d.offsetWidth || 380))) + 'px';
     }
+    try { if (host) { const maxW = host.clientWidth; if (d.offsetWidth > maxW) d.style.width = maxW + 'px'; const l = d.offsetLeft; if (l + d.offsetWidth > maxW) d.style.left = Math.max(0, maxW - d.offsetWidth) + 'px'; } } catch (e) {}
     const box = d.querySelector('#pad-box'); if (box && box.focus) box.focus();
   }
   function closePad() {

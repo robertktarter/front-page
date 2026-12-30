@@ -1,11 +1,11 @@
 <meta name="dash-one-writer">
 <meta name="dash-form" content="freeform">
-<meta name="front-page-version" content="0.9.2">
+<meta name="front-page-version" content="0.9.3">
 <link rel="stylesheet" href="fp.css">
 
 <div class="rh">
   <header class="rh-head" id="top">
-    <div class="rh-topline" id="topline"><span data-draw="tl-date">—</span><span data-draw="tl-time">—</span><span class="rh-tl-place" data-draw="tl-place" data-source="outreach"></span><span data-draw="tl-weather" data-source="outreach">—</span><span class="rh-tl-short" aria-hidden="true"><span class="rh-tl-dshort"></span><span class="rh-tl-wshort"></span></span><span class="rh-tl-acts"><button class="rh-padopen rh-tl-pad" type="button" data-pad-open>Notepad</button><button class="rh-padopen rh-tl-menu" type="button" aria-expanded="false" aria-label="Menu">Menu</button></span><span class="rh-tl-btns" role="menu"><button class="rh-padopen" type="button" role="menuitem" data-refresh-now>Refresh</button><button class="rh-padopen rh-modebtn rh-mgrp" type="button" role="menuitem" id="mode-btn" aria-pressed="false" aria-label="Switch between light and dark"><span id="mode-to-dark">Dark mode</span><span id="mode-to-light" hidden>Light mode</span></button><button class="rh-padopen rh-mgrp" type="button" role="menuitem" data-guide-open>Guide</button><button class="rh-padopen" type="button" role="menuitem" data-fb-open>Feedback</button></span></div>
+    <div class="rh-topline" id="topline"><span data-draw="tl-date">—</span><span data-draw="tl-time">—</span><span class="rh-tl-place" data-draw="tl-place" data-source="outreach"></span><span data-draw="tl-weather" data-source="outreach">—</span><span class="rh-tl-short" aria-hidden="true"><span class="rh-tl-dshort" data-draw="tl-dshort"></span><span class="rh-tl-wshort" data-draw="tl-wshort" data-source="outreach"></span></span><span class="rh-tl-acts"><button class="rh-padopen rh-tl-pad" type="button" data-pad-open>Notepad</button><button class="rh-padopen rh-tl-menu" type="button" aria-expanded="false" aria-label="Menu">Menu</button></span><span class="rh-tl-btns" role="menu"><button class="rh-padopen" type="button" role="menuitem" data-refresh-now>Refresh</button><button class="rh-padopen rh-modebtn rh-mgrp" type="button" role="menuitem" id="mode-btn" aria-pressed="false" aria-label="Switch between light and dark"><span id="mode-to-dark">Dark mode</span><span id="mode-to-light" hidden>Light mode</span></button><button class="rh-padopen rh-mgrp" type="button" role="menuitem" data-guide-open>Guide</button><button class="rh-padopen" type="button" role="menuitem" data-fb-open>Feedback</button></span></div>
     <div class="rh-alert" data-draw="alert" data-source="outreach" role="status" hidden></div>
     <div class="rh-rpop" id="refresh-pop" role="status" hidden><p class="rh-rp-t"></p><p class="rh-rp-ask" hidden><span class="rh-rp-q">“Refresh my Front Page”</span><button class="rh-padopen" type="button" data-rp-copy>Copy</button><a class="rh-link" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></p><button class="rh-rp-x" type="button" data-rp-close aria-label="Close">×</button></div><div class="rh-rpop" id="fb-pop" role="dialog" aria-label="Feedback" hidden><p class="rh-rp-t"><strong>Feedback</strong><br>Something broken, confusing or missing? Tell me. I read every message.</p><p class="rh-rp-ask"><span class="rh-rp-q" data-fb-addr>frontpage.feedback@gmail.com</span><button class="rh-padopen" type="button" data-fb-copy>Copy</button></p><p class="rh-rp-t">Or ask Claude in any chat: “Send feedback about Front Page.” It writes the email for you to send. <a class="rh-link" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></p><button class="rh-rp-x" type="button" data-fb-close aria-label="Close">×</button></div>
     <div class="rh-front">
@@ -85,7 +85,8 @@
         <label class="rh-cal-lab">For<input class="rh-cal-in" id="cal-proj" type="text" maxlength="60" placeholder="Project or area"></label>
         <button class="rh-pad-btn" type="submit">Add</button>
       </div>
-      <p class="rh-note" id="cal-ok" hidden>Added. It shows up at the next refresh of the page.</p>
+      <p class="rh-note" id="cal-ok" hidden>Added to the calendar.</p>
+      <p class="rh-fail" id="cal-need" hidden>Pick a date and say what it is.</p>
       <p class="rh-fail" id="cal-bad" hidden>That wasn’t saved.</p>
     </form>
   </main>
@@ -134,7 +135,7 @@
       <span class="rh-note dash-skeleton" data-draw="lib-count">—</span>
     </div>
     <div class="rh-tools">
-      <input class="rh-search" id="lib-search" type="search" placeholder="Search docs, demos and trackers" aria-label="Search the library">
+      <input class="rh-search" id="lib-search" type="search" placeholder="Search your saved links" aria-label="Search the library">
       <select class="dash-select" id="lib-project" data-draw="lib-project" aria-label="Project" data-source="library"></select>
       <select class="dash-select" id="lib-kind" data-draw="lib-kind" aria-label="Kind" data-source="library"></select>
     </div>
@@ -270,7 +271,8 @@ window.RH = (function () {
   const dkey = (t) => String(t || '').toLowerCase().replace(/[“”"'’‘]/g, '').replace(/\s+/g, ' ').replace(/^[\s.;,:–—-]+|[\s.;,:–—-]+$/g, '').trim();
   function dismissedList(now) { return state.dis || (now && Array.isArray(now.dismissed) ? now.dismissed : []); }
   function isDismissed(now, text) { const k = dkey(text); if (!k) return false; return dismissedList(now).some((d) => d && dkey(d.text) === k); }
-  return { parseDay, today, daysUntil, inWords, fmtDay, safeUrl, el, rows, unskel, MON, state, tkey, topicList, ranker, rankBlocks, dkey, dismissedList, isDismissed };
+  const fmtFig = (v) => (typeof v === 'number' && isFinite(v) && Math.abs(v) >= 1000) ? v.toLocaleString('en-US', { maximumFractionDigits: 2 }) : String(v);
+  return { parseDay, today, daysUntil, inWords, fmtDay, safeUrl, el, rows, unskel, MON, state, tkey, topicList, ranker, rankBlocks, dkey, dismissedList, isDismissed, fmtFig };
 })();
 </script>
 
@@ -375,11 +377,18 @@ window.RH = (function () {
     const v = row && row.place ? String(row.place) : '';
     node.textContent = v;
   });
+  const wNum = (v) => (v === null || v === undefined || v === '' || !isFinite(+v)) ? null : Math.round(+v);
+  const wShort = (row) => { const t = row ? wNum(row.tempF) : null; if (t == null) return ''; const sky = String(row.sky || '').trim().toLowerCase(); return t + '°F' + (sky ? ', ' + sky : ''); };
   dash.draw('tl-weather', (node) => {
-    const { r, row } = one('outreach');
-    if (!row || row.tempF == null) { node.textContent = '—'; return; }
-    node.textContent = Math.round(+row.tempF) + '°F, ' + String(row.sky || '').toLowerCase() + ' · High ' + Math.round(+row.highF) + '° Low ' + Math.round(+row.lowF) + '°' + (row.weatherAt ? ' (as of ' + row.weatherAt + ')' : '');
+    const { row } = one('outreach');
+    const head = wShort(row);
+    if (!head) { node.textContent = '—'; return; }
+    const hi = wNum(row.highF), lo = wNum(row.lowF);
+    const hl = (hi != null ? 'High ' + hi + '°' : '') + (hi != null && lo != null ? ' ' : '') + (lo != null ? 'Low ' + lo + '°' : '');
+    node.textContent = head + (hl ? ' · ' + hl : '') + (row.weatherAt ? ' (as of ' + row.weatherAt + ')' : '');
   });
+  dash.draw('tl-dshort', (node) => { node.textContent = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); });
+  dash.draw('tl-wshort', (node) => { const { row } = one('outreach'); node.textContent = wShort(row); });
   field('written', 'writtenAt');
   let leftMode = 'today';
   dash.draw('lede', (node) => {
@@ -546,20 +555,23 @@ window.RH = (function () {
   // ---- Phone top line: short date and weather, buttons behind Menu
   (function(){
     const tl=document.getElementById('topline'); if(!tl) return;
-    const dEl=tl.querySelector('[data-draw="tl-date"]'), wEl=tl.querySelector('[data-draw="tl-weather"]');
-    const ds=tl.querySelector('.rh-tl-dshort'), ws=tl.querySelector('.rh-tl-wshort'), mb=tl.querySelector('.rh-tl-menu');
-    const sync=()=>{
-      const d=(dEl&&dEl.textContent||'').trim(); const m=d.match(/^([A-Za-z]{3})[A-Za-z]*,?\s+([A-Za-z]{3})[A-Za-z]*\s+(\d{1,2})/);
-      ds.textContent = m ? (m[1]+', '+m[2]+' '+m[3]) : d;
-      const w=(wEl&&wEl.textContent||'').trim(); ws.textContent = w && w!=='\u2014' ? w.split(/\s+\u00b7\s+/)[0] : '';
-    };
-    sync(); const mo=new MutationObserver(sync); [dEl,wEl].forEach(e=>e&&mo.observe(e,{childList:true,characterData:true,subtree:true}));
+    const mb=tl.querySelector('.rh-tl-menu'); if(!mb) return;
     const close=()=>{tl.classList.remove('rh-menu-open'); mb.setAttribute('aria-expanded','false');};
-    mb.addEventListener('click',(ev)=>{ev.stopPropagation(); const o=!tl.classList.contains('rh-menu-open'); tl.classList.toggle('rh-menu-open',o); mb.setAttribute('aria-expanded',String(o));});
+    const pops=()=>document.querySelectorAll('#refresh-pop,#fb-pop').forEach(p=>{p.hidden=true;});
+    mb.addEventListener('click',(ev)=>{ev.stopPropagation(); const o=!tl.classList.contains('rh-menu-open'); if(o) pops(); tl.classList.toggle('rh-menu-open',o); mb.setAttribute('aria-expanded',String(o));});
     tl.querySelector('.rh-tl-btns').addEventListener('click',()=>setTimeout(close,0));
     const pb=tl.querySelector('.rh-tl-pad'); if(pb) pb.addEventListener('click',()=>setTimeout(close,0));
     document.addEventListener('click',(ev)=>{ if(!tl.contains(ev.target)) close(); });
-    document.addEventListener('keydown',(ev)=>{ if(ev.key==='Escape') close(); });
+    document.addEventListener('keydown',(ev)=>{ if(ev.key!=='Escape') return; const was=tl.classList.contains('rh-menu-open'); const inMenu=tl.querySelector('.rh-tl-btns').contains(document.activeElement); close(); pops(); if(was&&inMenu&&mb.focus) mb.focus(); });
+    // One popover at a time; clicking elsewhere closes it
+    document.addEventListener('click',(ev)=>{
+      const t=ev.target&&ev.target.closest?ev.target:null; if(!t) return;
+      const rf=document.getElementById('refresh-pop'), fb=document.getElementById('fb-pop');
+      if(t.closest('[data-refresh-now]')){ if(fb) fb.hidden=true; return; }
+      if(t.closest('[data-fb-open]')){ if(rf) rf.hidden=true; return; }
+      if(t.closest('#refresh-pop,#fb-pop')) return;
+      pops();
+    },true);
   })();
   // ---- Feedback
   document.addEventListener('click', (ev) => {
@@ -716,37 +728,6 @@ window.RH = (function () {
 
 <script>
 (function () {
-  const { el, unskel, daysUntil, inWords, parseDay, MON } = window.RH;
-  dash.draw('calendar', (node) => {
-    const r = dash.data('events');
-    unskel(node, r);
-    node.replaceChildren();
-    if (r.status === 'error') { node.append(el('li', 'rh-fail', 'Dates didn’t load.')); return; }
-    if (r.status !== 'ok') return;
-    const list = r.data.filter((e) => { const n = daysUntil(e.endDate || e.date); return n == null || n >= 0; })
-      .sort((a, b) => String(a.date || '9999').localeCompare(String(b.date || '9999')));
-    if (!list.length) { node.append(el('li', 'rh-muted', 'Nothing dated coming up.')); return; }
-    for (const e of list) {
-      const li = el('li', 'rh-ev');
-      const d = parseDay(e.date);
-      const day = el('div', 'rh-day');
-      day.append(el('span', 'rh-day-m', d ? MON[d.getMonth()] : 'TBD'), el('span', 'rh-day-d', d ? String(d.getDate()) : '–'));
-      const body = el('div', 'rh-ev-body');
-      if (e.project) body.append(el('span', 'rh-tag', e.project));
-      body.append(el('span', 'rh-ev-t', e.title || ''));
-      const n = daysUntil(e.date);
-      const end = e.endDate ? ' to ' + (window.RH.fmtDay(e.endDate)) : '';
-      const meta = [n != null ? (n < 0 ? 'under way' + end : inWords(n) + end) : '', e.note || ''].filter(Boolean).join(' · ');
-      if (meta) body.append(el('span', 'rh-ev-meta', meta));
-      li.append(day, body);
-      node.append(li);
-    }
-  });
-})();
-</script>
-
-<script>
-(function () {
   const { el, unskel, fmtDay } = window.RH;
   dash.draw('recent', (node) => {
     const r = dash.data('feed');
@@ -833,6 +814,7 @@ window.RH = (function () {
     const { r, list } = filtered();
     unskel(node, r);
     node.textContent = r.status === 'ok' ? list.length + ' of ' + r.data.length + ' items' : '—';
+    node.setAttribute('data-empty', r.status === 'ok' && !r.data.length ? '1' : '');
   });
   const redraw = () => { dash.draw('library'); dash.draw('lib-count'); };
   document.querySelectorAll('#lib-search').forEach((n) => n.addEventListener('input', redraw));
@@ -879,7 +861,7 @@ window.RH = (function () {
     const md = (n) => {
       if (n.nodeType === 3) return n.nodeValue || '';
       if (n.nodeType !== 1) return '';
-      const tag = n.tagName, kids = Array.prototype.map.call(n.childNodes, md).join('');
+      const tag = n.tagName, kids = Array.prototype.reduce.call(n.childNodes, (acc, c) => { const t = md(c); if (c.nodeType === 1 && /^(DIV|P|UL|OL)$/.test(c.tagName) && acc && acc.slice(-1) !== '\n') acc += '\n'; return acc + t; }, '');
       if (tag === 'BR') return '\n';
       if (tag === 'B' || tag === 'STRONG') return kids.trim() ? '**' + kids + '**' : kids;
       if (tag === 'I' || tag === 'EM') return kids.trim() ? '*' + kids + '*' : kids;
@@ -931,6 +913,7 @@ window.RH = (function () {
       d.style.top = Math.max(0, Math.round(br.bottom - pr.top + 10)) + 'px';
       d.style.left = Math.max(0, Math.round(br.right - pr.left - (d.offsetWidth || 380))) + 'px';
     }
+    try { if (host) { const maxW = host.clientWidth; if (d.offsetWidth > maxW) d.style.width = maxW + 'px'; const l = d.offsetLeft; if (l + d.offsetWidth > maxW) d.style.left = Math.max(0, maxW - d.offsetWidth) + 'px'; } } catch (e) {}
     const box = d.querySelector('#pad-box'); if (box && box.focus) box.focus();
   }
   function closePad() {

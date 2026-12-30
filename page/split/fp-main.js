@@ -86,7 +86,7 @@
     const r = dash.data('projects');
     unskel(node, r);
     node.replaceChildren();
-    if (r.status === 'error') { node.append(el('p', 'rh-fail', 'Projects didn’t load.')); return; }
+    if (r.status === 'error') { node.append(el('p', 'rh-fail', 'Cards didn’t load.')); return; }
     if (r.status !== 'ok') { node.textContent = '—'; return; }
     const sorted = r.data.filter((p) => !p.off).sort((a, b) => (+a.order || 99) - (+b.order || 99));
     const nSlots = Math.max(1, parseInt(node.getAttribute('data-slots'), 10) || 3);
@@ -119,7 +119,7 @@
         const nb = el('div', 'rh-card-num');
         nb.id = 'num-' + p.id;
         if (byHand) nb.setAttribute('data-by-hand', '');
-        nb.append(el('span', 'rh-card-fig', String(figure)), el('span', 'rh-card-cap', (p.numLabel || '') + (byHand ? ' · by hand' : '')));
+        nb.append(el('span', 'rh-card-fig', window.RH.fmtFig(figure)), el('span', 'rh-card-cap', (p.numLabel || '') + (byHand ? ' · by hand' : '')));
         top.append(nb);
       }
       card.append(top);
@@ -566,7 +566,7 @@
     const nums = [];
     const byHand = p.numManual != null && p.numManual !== '';
     const figure = byHand ? p.numManual : p.num;
-    if (figure != null && figure !== '') nums.push([String(figure), String(p.numLabel || '') + (byHand ? ' · set by hand' : '')]);
+    if (figure != null && figure !== '') nums.push([window.RH.fmtFig(figure), String(p.numLabel || '') + (byHand ? ' · set by hand' : '')]);
     for (const [, v] of lines) {
       const m = /^(\$?\d[\d,.]*)\s+([^,;]+)/.exec(v);
       if (m && nums.length < 4 && !nums.some((n) => n[0] === m[1] && n[1].indexOf(m[2].trim()) >= 0) && !(nums[0] && nums[0][0] === m[1])) nums.push([m[1], m[2].trim()]);
@@ -842,7 +842,9 @@
       ev.preventDefault();
       const g = (id) => { const n = form.querySelector(id); return n ? String(n.value || '').trim() : ''; };
       const date = g('#cal-date'), title = g('#cal-title'), project = g('#cal-proj');
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !title) return;
+      const okIn = /^\d{4}-\d{2}-\d{2}$/.test(date) && !!title;
+      form.querySelectorAll('#cal-need').forEach((n) => { n.hidden = okIn; });
+      if (!okIn) { form.querySelectorAll('#cal-ok,#cal-bad').forEach((n) => { n.hidden = true; }); return; }
       let ok = true;
       try {
         const db = await claude.use('db');
@@ -855,4 +857,35 @@
   });
   window.addEventListener('hashchange', route);
   route();
+})();
+
+;
+
+(function () {
+  const { el, unskel, daysUntil, inWords, parseDay, MON } = window.RH;
+  dash.draw('calendar', (node) => {
+    const r = dash.data('events');
+    unskel(node, r);
+    node.replaceChildren();
+    if (r.status === 'error') { node.append(el('li', 'rh-fail', 'Dates didn’t load.')); return; }
+    if (r.status !== 'ok') return;
+    const list = r.data.filter((e) => { const n = daysUntil(e.endDate || e.date); return n == null || n >= 0; })
+      .sort((a, b) => String(a.date || '9999').localeCompare(String(b.date || '9999')));
+    if (!list.length) { node.append(el('li', 'rh-muted', 'Nothing dated coming up.')); return; }
+    for (const e of list) {
+      const li = el('li', 'rh-ev');
+      const d = parseDay(e.date);
+      const day = el('div', 'rh-day');
+      day.append(el('span', 'rh-day-m', d ? MON[d.getMonth()] : 'TBD'), el('span', 'rh-day-d', d ? String(d.getDate()) : '–'));
+      const body = el('div', 'rh-ev-body');
+      if (e.project) body.append(el('span', 'rh-tag', e.project));
+      body.append(el('span', 'rh-ev-t', e.title || ''));
+      const n = daysUntil(e.date);
+      const end = e.endDate ? ' to ' + (window.RH.fmtDay(e.endDate)) : '';
+      const meta = [n != null ? (n < 0 ? 'under way' + end : inWords(n) + end) : '', e.note || ''].filter(Boolean).join(' · ');
+      if (meta) body.append(el('span', 'rh-ev-meta', meta));
+      li.append(day, body);
+      node.append(li);
+    }
+  });
 })();
